@@ -1,1 +1,41 @@
-Welcome to the kedr wiki!
+'''bold text'''
+
+''italic text''
+
+Sections:
+
+== Level 2 ==
+
+=== Level 3 ===
+
+==== Level 4 ====
+
+===== Level 5 =====
+
+====== Level 6 ======
+
+Horizontal rule:
+
+Text before
+----
+Text after
+
+Preformatted text:
+
+ <nowiki>Start with a space in the first column,
+(before the <nowiki>).
+
+Then your block format will be
+    maintained.
+ 
+This is good for copying in code blocks:
+
+def function():
+    """documentation string"""
+
+    if True:
+        print True
+    else:
+        print False</nowiki>
+
+External link with different label 	[http://mediawiki.org MediaWiki]
