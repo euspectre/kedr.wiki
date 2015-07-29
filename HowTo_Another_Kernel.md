@@ -9,10 +9,10 @@ It is assumed below that KEDR version 0.x.y is used, its sources are unpacked to
 From _build_ subdirectory, configure KEDR as follows:
 
 <pre>
-cmake \<br>
--DCMAKE_TOOLCHAIN_FILE=../kedr-0.2.1/cmake/platform/linux-x86-generic.cmake \<br>
--DCMAKE_SYSTEM_VERSION="2.6.39-testbox" \<br>
-../kedr-0.x.y<br>
+cmake \
+-DCMAKE_TOOLCHAIN_FILE=../kedr-0.2.1/cmake/platform/linux-x86-generic.cmake \
+-DCMAKE_SYSTEM_VERSION="2.6.39-testbox" \
+../kedr-0.x.y
 </pre>
 
 After that, you can execute `make` and `make install` as usual.
