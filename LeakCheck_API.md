@@ -63,7 +63,7 @@ The example demonstrates how to create plugins to LeakCheck using the template-b
 
 The module built in this example tracks calls to `mempool_alloc()` and `mempool_free()` and uses LeakCheck to analyze consistency of these calls.
 
-See <a href='http://kedr.googlecode.com/hg/sources/examples/leak_check/mempool_ops/Readme.txt'><i>Readme.txt</i></a> for the example for details.
+See [the readme](https://github.com/euspectre/kedr/blob/master/sources/examples/leak_check/mempool_ops/Readme.txt) for the example for details.
 
 If you would like to use LeakCheck to process allocation/deallocation events from the functions it currently does not track, the recommended way is to prepare a custom module like it is done in this example rather than to change the modules provided by KEDR framework.
 
@@ -73,4 +73,4 @@ This example demonstrates how to use LeakCheck API in a module that is not a plu
 
 The module is almost the same in this example as in "sample\_target" example. The difference is, device\_create() and device\_destroy() are annotated here with the special calls for LeakCheck to track these operations.
 
-See <a href='http://kedr.googlecode.com/hg/sources/examples/leak_check/annotations/Readme.txt'><i>Readme.txt</i></a> for the example as well as the comments in its source code for details.
+See [the readme](https://github.com/euspectre/kedr/blob/master/sources/examples/leak_check/annotations/Readme.txt) for the example as well as the comments in its source code for details.

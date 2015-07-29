@@ -419,7 +419,7 @@ The interaction between the components involved in the
 analysis of Linux kernel modules with KEDR is outlined at the figure below. The logical components related to KEDR are colored in green.
 
 
-![http://kedr.googlecode.com/hg/sources/doc/docbook/images/system_architecture.png](http://kedr.googlecode.com/hg/sources/doc/docbook/images/system_architecture.png)
+![System architecture](https://raw.githubusercontent.com/euspectre/kedr/master/sources/doc/docbook/images/system_architecture.png)
 
 
 KEDR core (<i>"Loading Detector"</i> and <i>"Call Instrumentation Facilities"</i> on the figure) detect when the module to be analyzed (<i>target module</i>) is loaded. The notification system provided by the Linux kernel is used to do this.
