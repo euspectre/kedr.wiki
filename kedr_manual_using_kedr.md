@@ -1303,7 +1303,7 @@ The module built in this example tracks calls to `mempool_alloc()` and `mempool_
 
 
 
-See [Readme.txt](http://kedr.googlecode.com/hg/sources/examples/leak_check/mempool_ops/Readme.txt) for the example for details.
+See [the readme](https://github.com/euspectre/kedr/blob/master/sources/examples/leak_check/mempool_ops/Readme.txt) for the example for details.
 
 
 
@@ -1321,7 +1321,7 @@ The module is almost the same in this example as in "sample\_target" example. Th
 
 
 
-See [Readme.txt](http://kedr.googlecode.com/hg/sources/examples/leak_check/annotations/Readme.txt) for the example as well as the comments in its source code for details.
+See [the readme](https://github.com/euspectre/kedr/blob/master/sources/examples/leak_check/annotations/Readme.txt) for the example as well as the comments in its source code for details.
 
 
 ### Notes
