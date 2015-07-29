@@ -6,26 +6,24 @@
 This section shows how to install KEDR framework and how to use it to analyze a simple kernel module.
 
 
-<blockquote><font color='#FF0000'><b><u>Warning</u></b></font>
+<blockquote><b><u>WARNING</u></b><br>
 
-KEDR framework can do much harm if it gets out of control. USE IT ONLY IF YOU<br>
-KNOW WHAT YOU ARE DOING. There is no warranty. If you use KEDR, you do so at<br>
+KEDR framework can do much harm if it gets out of control. USE IT ONLY IF YOU
+KNOW WHAT YOU ARE DOING. There is no warranty. If you use KEDR, you do so at
 your own risk.<br>
-<br>
-<br>
-<br>
-Main components of KEDR framework operate in the kernel space. The system<br>
-instruments the modules under analysis and allows custom kernel modules to<br>
-alter the behaviour of these modules. This creates both a security hole<br>
-and a potential for system instability, especially if the kernel modules under<br>
+
+
+Main components of KEDR framework operate in the kernel space. The system
+instruments the modules under analysis and allows custom kernel modules to
+alter the behaviour of these modules. This creates both a security hole
+and a potential for system instability, especially if the kernel modules under
 analysis are faulty.<br>
-<br>
-<br>
-<br>
-It is not recommended to use KEDR on the machines holding important data or<br>
-providing important services.<br>
-<br>
+
+
+It is not recommended to use KEDR on the machines holding important data or
+providing important services. 
 </blockquote>
+
 
 ## Installation
 
@@ -71,10 +69,9 @@ Other tools and packages necessary to build kernel modules: on some systems it c
 After all the prerequisites have been met, unpack the archive with the sources (`kedr-0.5.tar.bz2`) and create another directory, say, `kedr-build` where KEDR will be built.
 
 
-<blockquote><font><b><u>Note</u></b></font>
+<blockquote><b><u>Note</u></b>
 
-It is highly recommended to use an out-of-source build, i.e. not to build KEDR from the directory containing its sources. With an out-of-source build, you leave the source tree of KEDR unchanged, which can be convenient. The source tree can even be read-only in this case. You can also configure and build the framework from different build directories with different options if you want to. An in-source build would make this impossible.<br>
-<br>
+It is highly recommended to use an out-of-source build, i.e. not to build KEDR from the directory containing its sources. With an out-of-source build, you leave the source tree of KEDR unchanged, which can be convenient. The source tree can even be read-only in this case. You can also configure and build the framework from different build directories with different options if you want to. An in-source build would make this impossible.
 </blockquote>
 
 
@@ -120,7 +117,6 @@ To remove the files installed with <b><code>make install</code></b>, you can use
 <blockquote><font><b><u>Note</u></b></font>
 
 Currently, <b><code>make uninstall</code></b> does not remove directories, only files.<br>
-<br>
 </blockquote>
 
 
@@ -620,7 +616,6 @@ The next (4th line in the listing above) line contains information about the fir
 <blockquote><font><b><u>Note</u></b></font>
 
 <code>([&lt;ffffffffa00e70b9&gt;] init+0xb9)</code> specifies the memory address of that call to <code>__kmalloc</code> (0xffffffffa00e70b9). To be exact, it is the address of the next instruction after that call. <code>init+0xb9</code> indicates that the call instruction is located in "init" area of the module (in a function marked with <code>__init</code> in the source code) right before the offset <code>0xb9</code>. If the target module has debug information, this allows to determine the place in the source code of the module where the call is made. This may significantly simplify the analysis of the trace. The detailed explanation of how to analyze the trace and find the fragments of the source code corresponding to the trace records is given in <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Analyzing_the_Call_Location_Information'>"Analyzing the Call Location Information"</a>.<br>
-<br>
 </blockquote>
 
 
