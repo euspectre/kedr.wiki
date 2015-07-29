@@ -15,21 +15,21 @@ You can also use the latest code [from the repository](https://github.com/euspec
 
 ### More Info
 
-If you are looking for a step-by-step tutorial that allows to quickly learn how to use KEDR to monitor function calls, simulate memory allocation failures and detect memory leaks, then [here it is](kedr_manual_getting_started.md).
+If you are looking for a step-by-step tutorial that allows to quickly learn how to use KEDR to monitor function calls, simulate memory allocation failures and detect memory leaks, then [here it is](https://github.com/euspectre/kedr/wiki/kedr_manual_getting_started).
 
 If you have questions, suggestions, proposals, etc., concerning KEDR
 framework, feel free to join ["kedr-discuss" Google Group](http://groups.google.com/group/kedr-discuss) and write us a message. Note that only the members of that group may post messages there.
 
-Detailed description of the framework is available in the [Reference Manual](kedr_manual.md). The [slides](https://www.dropbox.com/s/xiij7ty9ahuc0nv/KEDR_Slides_LinuxCon2011.pdf) from the presentation about KEDR could be helpful too.
+Detailed description of the framework is available in the [Reference Manual](https://github.com/euspectre/kedr/wiki/kedr_manual). The [slides](https://www.dropbox.com/s/xiij7ty9ahuc0nv/KEDR_Slides_LinuxCon2011.pdf) from the presentation about KEDR could be helpful too.
 
 The following information may also be useful:
-  * [Problems Found](Problems_Found.md) - some of the problems in kernel modules revealed by KEDR tools
-  * [Known issues](Known_Issues.md) in the framework
+  * [Problems Found](https://github.com/euspectre/kedr/wiki/Problems_Found) - some of the problems in kernel modules revealed by KEDR tools
+  * [Known issues](https://github.com/euspectre/kedr/wiki/Known_Issues) in the framework
   * HowTos:
-    * [Using KEDR with Autotest](HowTo_Autotest_Basics.md) - how to use KEDR in conjunction with [Autotest](http://autotest.github.com/)
-    * [KEDR and Chromium OS](HowTo_Chromium_OS.md) - how to build KEDR for [Chromium OS](http://www.chromium.org/chromium-os)
-    * [How to build KEDR for another kernel](HowTo_Another_Kernel.md) on the same machine or for another machine with the same architecture
-  * [Tips and Tricks](Tips_and_Tricks.md)
+    * [Using KEDR with Autotest](https://github.com/euspectre/kedr/wiki/HowTo_Autotest_Basics) - how to use KEDR in conjunction with [Autotest](http://autotest.github.com/)
+    * [KEDR and Chromium OS](https://github.com/euspectre/kedr/wiki/HowTo_Chromium_OS) - how to build KEDR for [Chromium OS](http://www.chromium.org/chromium-os)
+    * [How to build KEDR for another kernel](https://github.com/euspectre/kedr/wiki/HowTo_Another_Kernel) on the same machine or for another machine with the same architecture
+  * [Tips and Tricks](https://github.com/euspectre/kedr/wiki/Tips_and_Tricks)
   * Comparison with similar systems:
-    * [KEDR (LeakCheck) and Kmemleak](KEDR_And_Kmemleak.md)
-    * [KEDR (Fault Simulation) and Fault Injection framework](KEDR_And_Fault_Injection.md)
+    * [KEDR (LeakCheck) and Kmemleak](https://github.com/euspectre/kedr/wiki/KEDR_And_Kmemleak)
+    * [KEDR (Fault Simulation) and Fault Injection framework](https://github.com/euspectre/kedr/wiki/KEDR_And_Fault_Injection)
