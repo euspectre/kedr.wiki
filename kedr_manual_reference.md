@@ -5,7 +5,7 @@
 ## API for Payload Modules
 
 
-This section describes the interface that the KEDR core provides for the [payload modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Payload_module).
+This section describes the interface that the KEDR core provides for the [payload modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#payload-module).
 
 
 <blockquote><font><b><u>Important</u></b></font>
@@ -30,7 +30,7 @@ The API is declared in the header file that a payload module should #include:
 ### struct kedr\_function\_call\_info
 
 
-Represents information about a particular function call which is passed to [pre handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Pre_handler), [replacement function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Replacement_function) and [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler) in addition to the parameters of the target function.
+Represents information about a particular function call which is passed to [pre handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#pre-handler), [replacement function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#replacement-function) and [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler) in addition to the parameters of the target function.
 
 
 ```
@@ -41,13 +41,13 @@ struct kedr_function_call_info
 ```
 
 
-Currently this structure has only one field, `return_address`. This is the address of the location right after the call to target function (i.e. the address of the next machine instruction). This value should be used instead of builtin\_return\_address(0) in the [pre handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Pre_handler), [replacement functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Replacement_function) and [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler). This is because these functions are actually called by a trampoline function rather than directly from the place where the target is called. What is usually needed, however, is not the return address of a handler but rather the return address of the target function (to output call stack, etc.).
+Currently this structure has only one field, `return_address`. This is the address of the location right after the call to target function (i.e. the address of the next machine instruction). This value should be used instead of builtin\_return\_address(0) in the [pre handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#pre-handler), [replacement functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#replacement-function) and [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler). This is because these functions are actually called by a trampoline function rather than directly from the place where the target is called. What is usually needed, however, is not the return address of a handler but rather the return address of the target function (to output call stack, etc.).
 
 
 ### struct kedr\_pre\_pair
 
 
-Defines a [pre handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Pre_handler).
+Defines a [pre handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#pre-handler).
 
 
 ```
@@ -59,11 +59,11 @@ struct kedr_pre_pair
 ```
 
 
-`orig` - address of the [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function) the calls to which are to be intercepted.
+`orig` - address of the [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function) the calls to which are to be intercepted.
 
 
 
-`pre` - address of the [pre handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Pre_handler) that should be called before the target function. Pre handler takes the same parameters as the target function plus an additional parameter of type `struct kedr_function_call_info *`. Pre handler does not return value.
+`pre` - address of the [pre handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#pre-handler) that should be called before the target function. Pre handler takes the same parameters as the target function plus an additional parameter of type `struct kedr_function_call_info *`. Pre handler does not return value.
 
 
 
@@ -92,7 +92,7 @@ struct kedr_pre_pair pre_foo_pair = {
 ### struct kedr\_post\_pair
 
 
-Defines a [post handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler).
+Defines a [post handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler).
 
 
 ```
@@ -104,11 +104,11 @@ struct kedr_post_pair
 ```
 
 
-`orig` - address of the [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function) the calls to which are to be intercepted.
+`orig` - address of the [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function) the calls to which are to be intercepted.
 
 
 
-`post` - address of the [post handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler) which should be called after the target function. Post handler takes the same parameters as target function plus a parameter of the same type as the return value of the target function (if it is non-void) plus an additional parameter of type `struct kedr_function_call_info *`. Post handler does not return value.
+`post` - address of the [post handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler) which should be called after the target function. Post handler takes the same parameters as target function plus a parameter of the same type as the return value of the target function (if it is non-void) plus an additional parameter of type `struct kedr_function_call_info *`. Post handler does not return value.
 
 
 
@@ -157,7 +157,7 @@ struct kedr_post_pair post_bar_pair = {
 ### struct kedr\_replace\_pair
 
 
-Defines a [replacement function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Replacement_function).
+Defines a [replacement function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#replacement-function).
 
 
 ```
@@ -169,11 +169,11 @@ struct kedr_replace_pair
 ```
 
 
-`orig` - address of the [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function) the calls to which are to be intercepted.
+`orig` - address of the [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function) the calls to which are to be intercepted.
 
 
 
-`replace` - address of the [replacement function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Replacement_function) which should be called **instead** of the target function. Replacement function takes the same parameters as the target function plus an additional parameter of type `struct kedr_function_call_info *`. Replacement function should return value of the same type as the target function.
+`replace` - address of the [replacement function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#replacement-function) which should be called **instead** of the target function. Replacement function takes the same parameters as the target function plus an additional parameter of type `struct kedr_function_call_info *`. Replacement function should return value of the same type as the target function.
 
 
 
@@ -242,15 +242,15 @@ initialized with `THIS_MODULE` value.
 
 
 
-`replace_pairs` - array of [replacement function definitions](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct_kedr_replace_pair). This array should be terminated by element with `orig` field set to NULL. NULL value of `replace_pairs` is equivalent to an empty array.
+`replace_pairs` - array of [replacement function definitions](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct-kedr-replace-pair). This array should be terminated by element with `orig` field set to NULL. NULL value of `replace_pairs` is equivalent to an empty array.
 
 
 
-`pre_pairs` - array of [pre handler definitions](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct_kedr_pre_pair). This array should be terminated by element with `orig` field set to NULL. NULL value of `pre_pairs` is equivalent to an empty array.
+`pre_pairs` - array of [pre handler definitions](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct-kedr-pre-pair). This array should be terminated by element with `orig` field set to NULL. NULL value of `pre_pairs` is equivalent to an empty array.
 
 
 
-`post_pairs` - array of [post handler definitions](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct_kedr_post_pair). This array should be terminated by element with `orig` field set to NULL. NULL value of `post_pairs` is equivalent to an empty array.
+`post_pairs` - array of [post handler definitions](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct-kedr-post-pair). This array should be terminated by element with `orig` field set to NULL. NULL value of `post_pairs` is equivalent to an empty array.
 
 
 
@@ -322,7 +322,7 @@ This function registers a payload module with the KEDR core.
 
 
 `payload` is the address of the `kedr_payload`
-instance identifying the payload module (see ["struct kedr\_payload"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct_kedr_payload)).
+instance identifying the payload module (see ["struct kedr\_payload"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct-kedr-payload)).
 
 
 
@@ -349,7 +349,7 @@ registers itself again).
 
 
 `payload` should be the same address as it was in the corresponding
-call to [kedr\_payload\_register()](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#kedr_payload_register()).
+call to [kedr\_payload\_register()](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#kedr-payload-register).
 
 
 
@@ -576,23 +576,23 @@ module_exit(stub_payload_cleanup_module);
 ## Creating Trampolines
 
 
-This section describes how to create <i><a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Trampoline'>trampolines</a></i> for [target functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function) intercepted by the payload modules.
+This section describes how to create <i><a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#trampoline'>trampolines</a></i> for [target functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function) intercepted by the payload modules.
 
 
 ### Why Trampolines Are Needed
 
 
-The main purpose of [trampolines](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Trampoline) is to make it possible to use two or more payload modules simultaneously no matter whether some of the target functions they process are the same or not.
+The main purpose of [trampolines](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#trampoline) is to make it possible to use two or more payload modules simultaneously no matter whether some of the target functions they process are the same or not.
 
 
 
-This allows to perform several kinds of operations on the target module at the same time. For example, while fault simulation is turned on, KEDR can also do call monitoring to obtain a trace of calls to the functions affected by fault simulation as well as any other calls of interest. In addition, KEDR can now perform memory leak detection and fault simulation simultaneously. You can also use the standard payload modules provided by KEDR in conjunction with almost any custom payload module (as long as no more than one of these modules defines a [replacement function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Replacement_function) for a given target function; [pre handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Pre_handler) and [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler) are not limited in this way though). Note that a payload module may not even know that other payload modules are working at the same time.
+This allows to perform several kinds of operations on the target module at the same time. For example, while fault simulation is turned on, KEDR can also do call monitoring to obtain a trace of calls to the functions affected by fault simulation as well as any other calls of interest. In addition, KEDR can now perform memory leak detection and fault simulation simultaneously. You can also use the standard payload modules provided by KEDR in conjunction with almost any custom payload module (as long as no more than one of these modules defines a [replacement function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#replacement-function) for a given target function; [pre handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#pre-handler) and [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler) are not limited in this way though). Note that a payload module may not even know that other payload modules are working at the same time.
 
 
 ### How to Define Trampolines
 
 
-The source code of the trampolines is created automatically from the special data file by [kedr\_gen tool](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Using_Code_Generator_to_Create_Custom_Modules). Such data file should be written for each payload module and should contain information about the target functions processed by this payload module.
+The source code of the trampolines is created automatically from the special data file by [kedr\_gen tool](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#using-code-generator-to-create-custom-modules). Such data file should be written for each payload module and should contain information about the target functions processed by this payload module.
 
 
 
@@ -879,7 +879,7 @@ All these functions use a shared fault simulation point named <code>vmalloc</cod
 ### Common Fault Simulation Scenario
 
 
-A scenario named "common" may be set for any fault simulation point. Features of this scenario are described in ["Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Fault_Simulation) in detail. The scenario is implemented by the module `kedr_fsim_indicator_common.ko`.
+A scenario named "common" may be set for any fault simulation point. Features of this scenario are described in ["Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#fault-simulation) in detail. The scenario is implemented by the module `kedr_fsim_indicator_common.ko`.
 
 
 ### Fault Simulation Scenario for Memory Allocation Functions
@@ -929,7 +929,7 @@ This scenario is implemented by the module `kedr_fsim_indicator_capable.ko`.
 ## API for Fault Simulation
 
 
-This section describes the interface provided for creating and using [fault simulation points](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_point) as the code branching points and [fault simulation indicators](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_indicator) as the scenarios for such branching.
+This section describes the interface provided for creating and using [fault simulation points](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-point) as the code branching points and [fault simulation indicators](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-indicator) as the scenarios for such branching.
 
 
 <blockquote><font><b><u>Note</u></b></font>
@@ -957,7 +957,7 @@ The API is declared in a header file that a module implementing fault simulation
 ### Fault Simulation Point
 
 
-A registered [fault simulation point](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_point) is represented by `struct kedr_simulation_point`.
+A registered [fault simulation point](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-point) is represented by `struct kedr_simulation_point`.
 
 
 ```
@@ -1056,7 +1056,7 @@ If function returns non-zero, `kedr_fsim_fault_message` function should be calle
 ### Fault Simulation Indicator
 
 
-A registered [fault simulation indicator](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_indicator) is represented by `struct kedr_simulation_indicator`.
+A registered [fault simulation indicator](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-indicator) is represented by `struct kedr_simulation_indicator`.
 
 
 ```
@@ -1109,7 +1109,7 @@ kedr_fsim_indicator_register(const char *indicator_name,
 
 
 
-`format_string` - string containing the encoded format of the data that will be provided by the fault simulation point to the scenario (see ["Format of the Data Passed from a Point to the Scenario"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#Format_of_the_Data_Passed_from_a_Point_to_the_Scenario)). `NULL` is effectively the same as an empty string and means that the scenario expects no parameters. The more parameters scenario uses, the more complex the scenario can become but the fewer points will be able to use this scenario.
+`format_string` - string containing the encoded format of the data that will be provided by the fault simulation point to the scenario (see ["Format of the Data Passed from a Point to the Scenario"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#format-of-the-data-passed-from-a-point-to-the-scenario)). `NULL` is effectively the same as an empty string and means that the scenario expects no parameters. The more parameters scenario uses, the more complex the scenario can become but the fewer points will be able to use this scenario.
 
 
 

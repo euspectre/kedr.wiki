@@ -5,7 +5,7 @@
 ## General
 
 
-KEDR is a system for the analysis of Linux [kernel modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Glossary) (including
+KEDR is a system for the analysis of Linux [kernel modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#glossary) (including
 but not limited to device drivers and file system modules) in
 runtime. The types of analysis that can be performed with KEDR vary from simply
 collecting the statistics on the kernel functions used by a particular
@@ -68,7 +68,7 @@ Currently, KEDR provides tools for the following kinds of analysis:
 
 <ul><li>
 
-<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Detecting_Memory_Leaks'>Checking for memory leaks</a>
+<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#detecting-memory-leaks'>Checking for memory leaks</a>
 The appropriate components of KEDR keep track of various memory allocation and<br>
 deallocation operations made by the target module. After the target module<br>
 has unloaded, KEDR generates a report listing the memory blocks that have<br>
@@ -78,19 +78,19 @@ corresponding memory allocation calls.<br>
 </li>
 <li>
 
-<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Fault_Simulation'>Fault simulation</a>
+<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#fault-simulation'>Fault simulation</a>
 KEDR forces some of the calls made by the target module fail. In fact,<br>
 KEDR simulates the failure without actually calling the respective<br>
-<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function'>target function</a>. The scenarios<br>
+<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function'>target function</a>. The scenarios<br>
 (the calls to which functions must fail in what conditions) can be<br>
 controlled and customized by the user.<br>
 <br>
 </li>
 <li>
 
-<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Call_Monitoring_(Call_Tracing)'>Call monitoring (call tracing)</a>
+<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#call-monitoring-call-tracing'>Call monitoring (call tracing)</a>
 During the operation of the module under analysis, the information is<br>
-collected about the calls to <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function'>target functions</a>: arguments, return values, etc. This information can be<br>
+collected about the calls to <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function'>target functions</a>: arguments, return values, etc. This information can be<br>
 saved to a file (<i>trace</i>) for future analysis in the user space.<br>
 <br>
 <br>
@@ -102,7 +102,7 @@ utility does for user-space applications.<br>
 </ul>
 
 Other types of analysis can be implemented with the help of KEDR. See
-["Implementing Custom Types of Analysis"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Implementing_Custom_Types_of_Analysis) for more information and examples.
+["Implementing Custom Types of Analysis"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#implementing-custom-types-of-analysis) for more information and examples.
 
 
 ## System Requirements
@@ -120,7 +120,7 @@ For the present time, only x86 and x86-64 architectures are supported.
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that, in its <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_overview#Common_Use_Case'>common use case</a>,<br>
+Note that, in its <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_overview#common-use-case'>common use case</a>,<br>
 KEDR does not rely on <i>kernel probes</i> (KProbes) to do<br>
 its work. It just employs instruction decoding facilities used to<br>
 implement KProbes. So it can operate even on the systems where support for<br>
@@ -132,7 +132,7 @@ kernel probes is disabled in the kernel.<br>
 
 
 Here is what a common use case for the runtime analysis of a kernel module with
-KEDR may look like. This is just "a big picture", see ["Getting Started"](https://github.com/euspectre/kedr/wiki/kedr_manual_getting_started#Getting_Started) for a more detailed description of the operations
+KEDR may look like. This is just "a big picture", see ["Getting Started"](https://github.com/euspectre/kedr/wiki/kedr_manual_getting_started#getting-started) for a more detailed description of the operations
 executed at each step.
 
 The steps listed below can be performed manually or perhaps by a user-space
@@ -147,7 +147,7 @@ At the beginning, the target module is not loaded.<br>
 <li>
 
 The user loads the core components of KEDR system along with the appropriate plugins<br>
-(<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Payload_module'>payload modules</a>) and specifies the<br>
+(<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#payload-module'>payload modules</a>) and specifies the<br>
 name of the target module. KEDR begins watching for the target module to load.<br>
 <br>
 </li>

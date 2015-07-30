@@ -246,7 +246,7 @@ This section has given a brief overview of template-based code generation mechan
 ## Writing Custom Payloads for Call Monitoring
 
 
-This section describes how to write a new payload module for call monitoring using a tool provided by KEDR to generate source files from the templates. Common abilities of this tool are described in detail in ["Using Code Generator to Create Custom Modules"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Using_Code_Generator_to_Create_Custom_Modules).
+This section describes how to write a new payload module for call monitoring using a tool provided by KEDR to generate source files from the templates. Common abilities of this tool are described in detail in ["Using Code Generator to Create Custom Modules"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#using-code-generator-to-create-custom-modules).
 
 
 
@@ -320,7 +320,7 @@ header =>>
 
 
 
-For each [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function) the information about which is to be output to the trace, a group should be prepared in the definition file.
+For each [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function) the information about which is to be output to the trace, a group should be prepared in the definition file.
 Each group should contain definitions for the following parameters:
 
 <ul><li><b>function.name</b>
@@ -471,7 +471,7 @@ The last step is to run <b><code>make</code></b> utility. This will invoke the c
 ## trace.happensBefore Parameter for Call Monitoring
 
 
-There is a parameter that changes order of [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function) call and output of values to the trace:
+There is a parameter that changes order of [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function) call and output of values to the trace:
 
 <ul><li><b>trace.happensBefore</b>
 
@@ -598,7 +598,7 @@ For the trace records to reflect the fact that function <code>A</code> has happe
 ## Writing Custom Payloads for Fault Simulation
 
 
-This section describes how to write a new payload module for fault simulation using <b><code>kedr_gen</code></b> tool provided by KEDR to generate source files from the templates. Common abilities of <b><code>kedr_gen</code></b> are described in detail in ["Using Code Generator to Create Custom Modules"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Using_Code_Generator_to_Create_Custom_Modules).
+This section describes how to write a new payload module for fault simulation using <b><code>kedr_gen</code></b> tool provided by KEDR to generate source files from the templates. Common abilities of <b><code>kedr_gen</code></b> are described in detail in ["Using Code Generator to Create Custom Modules"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#using-code-generator-to-create-custom-modules).
 
 
 
@@ -612,13 +612,13 @@ support fault simulation for the functions for which it is not supported by KEDR
 </li>
 <li>
 
-provide a different set of variables to be passed to fault simulation indicator (see below) - this can be necessary if you would like to implement <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Writing_Custom_Scenarios_for_Fault_Simulation'>custom fault simulation scenarios</a>.<br>
+provide a different set of variables to be passed to fault simulation indicator (see below) - this can be necessary if you would like to implement <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#writing-custom-scenarios-for-fault-simulation'>custom fault simulation scenarios</a>.<br>
 <br>
 </li>
 </ul>
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that the infrastructure provided by KEDR for fault simulation (<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_point'>points</a>, <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_indicator'>indicators</a> and the respective control facilities) could be used for other purposes as well. In general, it allows to alter the behaviour of a call made by the target module if the indicator returns nonzero, or allow the target function to do its work normally if the indicator returns 0. The "altered behaviour" is controlled by the user, see the description of <code>fpoint.fault_code</code> parameter below. So, instead of fault simulation, you could implement, say, timeout/sleep injection (i.e., delaying the return from the replacement function which might help with concurrency analysis, etc.) or whatever else you want.<br>
+Note that the infrastructure provided by KEDR for fault simulation (<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-point'>points</a>, <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-indicator'>indicators</a> and the respective control facilities) could be used for other purposes as well. In general, it allows to alter the behaviour of a call made by the target module if the indicator returns nonzero, or allow the target function to do its work normally if the indicator returns 0. The "altered behaviour" is controlled by the user, see the description of <code>fpoint.fault_code</code> parameter below. So, instead of fault simulation, you could implement, say, timeout/sleep injection (i.e., delaying the return from the replacement function which might help with concurrency analysis, etc.) or whatever else you want.<br>
 <br>
 </blockquote>
 
@@ -678,7 +678,7 @@ header =>>
 
 
 
-For each [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function) to be processed, a group should be prepared in the definition file.
+For each [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function) to be processed, a group should be prepared in the definition file.
 Each group should contain definitions for the following parameters:
 
 
@@ -895,7 +895,7 @@ The last step is to run <b><code>make</code></b> utility. This will invoke the c
 ## Writing Custom Scenarios for Fault Simulation
 
 
-The fault simulation scenarios described in ["Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Fault_Simulation) are configurable and are probably enough for many cases. If they are not, a kernel module implementing a custom [fault simulation indicator](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_indicator) can be developed. This section describes how do this using <b><code>kedr_gen</code></b> tool provided by KEDR to generate source files from the templates. Common abilities of <b><code>kedr_gen</code></b> are described in detail in ["Using Code Generator to Create Custom Modules"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Using_Code_Generator_to_Create_Custom_Modules)
+The fault simulation scenarios described in ["Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#fault-Simulation) are configurable and are probably enough for many cases. If they are not, a kernel module implementing a custom [fault simulation indicator](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-indicator) can be developed. This section describes how do this using <b><code>kedr_gen</code></b> tool provided by KEDR to generate source files from the templates. Common abilities of <b><code>kedr_gen</code></b> are described in detail in ["Using Code Generator to Create Custom Modules"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#using-code-generator-to-create-custom-modules)
 
 
 
@@ -922,7 +922,7 @@ The first and the main step is to rewrite file `indicator.data` to reflect the d
 
 
 
-Unlike a payload module for [call monitoring](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Writing_Custom_Payloads_for_Call_Monitoring) or [fault simulation](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Writing_Custom_Payloads_for_Fault_Simulation) that can process several target functions in a single module, each fault simulation indicator should be implemented in a separate module. So, groups are not used in the definition file for the indicator module, only the global set of parameters is taken into account.
+Unlike a payload module for [call monitoring](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#writing-custom-payloads-for-call-monitoring) or [fault simulation](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#writing-custom-payloads-for-fault-simulation) that can process several target functions in a single module, each fault simulation indicator should be implemented in a separate module. So, groups are not used in the definition file for the indicator module, only the global set of parameters is taken into account.
 
 
 
@@ -936,7 +936,7 @@ author of the module</li>
 license for the module</li>
 <li><b>indicator.name</b>
 
-name of the indicator, provided by the module. This is the very name that should be used when one applies the indicator to some target function (to be exact, to a <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_indicator'>fault simulation point</a>).</li>
+name of the indicator, provided by the module. This is the very name that should be used when one applies the indicator to some target function (to be exact, to a <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-indicator'>fault simulation point</a>).</li>
 <li><b>indicator.parameter.type</b>
 
 (multi-valued) types of the values that the indicator function accepts. This is an important part of the indicator and will be described later in detail. This parameter may be assigned no value at all - in this case, the indicator function will accept no parameters. </li>
@@ -945,7 +945,7 @@ name of the indicator, provided by the module. This is the very name that should
 (multi-valued) names of the values that the indicator function accepts.</li>
 <li><b>expression.variable.name</b>
 
-(multi-valued) names of variables that can be used in an expression to set a particular scenario for the indicator (see also <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Fault_Simulation'>"Fault Simulation"</a>). The names themselves are by no means bound to the names of variables used in the indicator. The order of values is not important for this parameter. This parameter may even be left undefined as there are other ways to declare expression variables.</li>
+(multi-valued) names of variables that can be used in an expression to set a particular scenario for the indicator (see also <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#fault-simulation'>"Fault Simulation"</a>). The names themselves are by no means bound to the names of variables used in the indicator. The order of values is not important for this parameter. This parameter may even be left undefined as there are other ways to declare expression variables.</li>
 <li><b>expression.variable.value</b>
 
 (multi-valued) values of the corresponding expression variables that will be used during the evaluation of the expression (that is, when the indicator function is called). Typically, these values refer to the parameters of the indicator function.</li>
@@ -1109,7 +1109,7 @@ This section shows how to create a custom analysis system on top of KEDR. The sy
 
 
 
-This analysis system will use neither call monitoring nor fault simulation facilities of KEDR. It will only rely on KEDR core and on the [API](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#API_for_Payload_Modules) it provides. Other types of analysis could be implemented in a way similar to this example.
+This analysis system will use neither call monitoring nor fault simulation facilities of KEDR. It will only rely on KEDR core and on the [API](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#api-for-payload-modules) it provides. Other types of analysis could be implemented in a way similar to this example.
 
 
 
@@ -1123,13 +1123,13 @@ Determine which information about the actions of the target module should be pro
 Determine the calls to which functions your system needs to intercept to collect the necessary data or alter the behaviour of the target module in a required way. Note that it is only ordinary functions that count here rather than macros or inlines.<br>
 </li>
 <li>
-Prepare a data file describing the signatures of the target functions of interest. This file is needed for KEDR to generate <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Trampoline'>trampoline</a> functions. A <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#A_Stub_of_the_Data_File_Describing_the_Targets'>skeleton of such data file</a> described in this manual and the examples we provide with KEDR can be helpful here.<br>
+Prepare a data file describing the signatures of the target functions of interest. This file is needed for KEDR to generate <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#trampoline'>trampoline</a> functions. A <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#a-stub-of-the-data-file-describing-the-targets'>skeleton of such data file</a> described in this manual and the examples we provide with KEDR can be helpful here.<br>
 </li>
 <li>
-Generate the auxiliary source file containing the trampolines from the data file written at the previous step. This can be done using KEDR code generator as described in <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#Generating_the_Source_Code_of_the_Trampolines'>"Generating the Source Code of the Trampolines"</a>.<br>
+Generate the auxiliary source file containing the trampolines from the data file written at the previous step. This can be done using KEDR code generator as described in <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#generating-the-source-code-of-the-trampolines'>"Generating the Source Code of the Trampolines"</a>.<br>
 </li>
 <li>
-Prepare the source code of the payload module for KEDR that will process the intercepted functions. The examples we provide with KEDR as well as the <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#A_Stub_of_a_Payload_Module'>skeleton of a payload module</a> described in this manual can be used as a starting point here.<br>
+Prepare the source code of the payload module for KEDR that will process the intercepted functions. The examples we provide with KEDR as well as the <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#a-stub-of-a-payload-module'>skeleton of a payload module</a> described in this manual can be used as a starting point here.<br>
 </li>
 <li>
 Build the payload module from the source files created at the previous steps. This is done in almost the same way as for any other kernel module.<br>
@@ -1230,7 +1230,7 @@ Note that the functions may be different for different variants and versions of 
 ### Describing the Targets
 
 
-At this step, we need to create a data file that describes the target functions of interest. It will be used to generate the source code of the trampoline functions for these target functions. You don't need to worry about how the trampolines should operate, they will be generated automatically at the next step. Just describe the target functions properly in the data file and the tools provided by KEDR will do the remaining tedious work. The file can be based on the skeleton given in ["A Stub of the Data File Describing the Targets"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#A_Stub_of_the_Data_File_Describing_the_Targets).
+At this step, we need to create a data file that describes the target functions of interest. It will be used to generate the source code of the trampoline functions for these target functions. You don't need to worry about how the trampolines should operate, they will be generated automatically at the next step. Just describe the target functions properly in the data file and the tools provided by KEDR will do the remaining tedious work. The file can be based on the skeleton given in ["A Stub of the Data File Describing the Targets"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#a-stub-of-the-data-file-describing-the-targets).
 Here are the portions of the file corresponding to the memory allocation functions we have chosen above:
 
 ```
@@ -1299,7 +1299,7 @@ This will generate file `functions_support.c` with the appropriate definitions.
 ### Creating the Payload Module
 
 
-To implement our analysis system, we need to create [a payload module](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Payload_module) for KEDR. As a starting point, we can use, for example, the skeleton of a module given in ["A Stub of a Payload Module"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#A_Stub_of_a_Payload_Module). Because our payload does not need to change the behaviour of the target functions, we use [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler) for all of these except `mutex_unlock`. For `mutex_unlock`, we use [pre handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Pre_handler) (see ["trace.happensBefore Parameter for Call Monitoring"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#trace.happensBefore_Parameter_for_Call_Monitoring)).
+To implement our analysis system, we need to create [a payload module](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#payload-module) for KEDR. As a starting point, we can use, for example, the skeleton of a module given in ["A Stub of a Payload Module"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#a-stub-of-a-payload-module). Because our payload does not need to change the behaviour of the target functions, we use [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler) for all of these except `mutex_unlock`. For `mutex_unlock`, we use [pre handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#pre-handler) (see ["trace.happensBefore Parameter for Call Monitoring"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#tracehappensbefore-parameter-for-call-monitoring)).
 
 
 
@@ -1419,7 +1419,7 @@ kedr start <name_of_target_module> my.conf
 ```
 
 
-See ["Controlling KEDR"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Controlling_KEDR) for a detailed information about the configuration files, <b><code>kedr start</code></b>, etc.
+See ["Controlling KEDR"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#controlling-kedr) for a detailed information about the configuration files, <b><code>kedr start</code></b>, etc.
 
 
 
@@ -1438,6 +1438,6 @@ Maximum size of a memory chunk requested: 48
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that if you unload the target module and then load it again while the analysis system (KEDR core modules and <code>kedr_counters.ko</code> payload module) is loaded, the counters will not be reset. If you need them to reset in such situations, you can implement it yourself using target load/unload callbacks (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct_kedr_payload'>"struct kedr_payload"</a>).<br>
+Note that if you unload the target module and then load it again while the analysis system (KEDR core modules and <code>kedr_counters.ko</code> payload module) is loaded, the counters will not be reset. If you need them to reset in such situations, you can implement it yourself using target load/unload callbacks (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct-kedr-payload'>"struct kedr_payload"</a>).<br>
 <br>
 </blockquote>

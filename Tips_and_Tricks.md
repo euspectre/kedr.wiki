@@ -3,7 +3,7 @@
 # Tips and Tricks
 
 ## Writing to control files as superuser
-When using KEDR (especially for [fault simulation](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#fault_sim)), it can be necessary to write something to the control files where only a superuser has access.
+When using KEDR (especially for [fault simulation](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#fault-sim)), it can be necessary to write something to the control files where only a superuser has access.
 
 If you cannot use **su** but rather only **sudo**, you can use the following trick:
 

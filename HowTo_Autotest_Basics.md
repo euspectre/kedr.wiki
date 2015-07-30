@@ -25,7 +25,7 @@ See ["Getting Started" tutorial](https://github.com/euspectre/kedr/wiki/kedr_man
 
 ## KEDR and existing tests
 
-In this section, we show how to use KEDR as a "profiler" for existing tests. The advantage is that once written, the profiler can be reused for many tests in a particular area. We will use [memory leak detector](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Detecting_Memory_Leaks) ("LeakCheck") provided by KEDR to check the kernel module which is indirectly involved by the user space test.
+In this section, we show how to use KEDR as a "profiler" for existing tests. The advantage is that once written, the profiler can be reused for many tests in a particular area. We will use [memory leak detector](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#detecting-memory-leaks) ("LeakCheck") provided by KEDR to check the kernel module which is indirectly involved by the user space test.
 
 Note that it is a profiler only from the point of view of Autotest. It just seems to be a technically convenient way to use KEDR with the existing tests without changing these tests. KEDR itself does no performance measurements or other things usually associated with profiling.
 

@@ -31,23 +31,23 @@ The target functions can be exported by the <i>base kernel</i> (<i>"kernel prope
 
 
 
-By choosing appropriate [payload modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Payload_module), the user may select the groups of functions the calls to which are to be intercepted.
+By choosing appropriate [payload modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#payload-module), the user may select the groups of functions the calls to which are to be intercepted.
 
 
 ## Trampoline
 
 
-KEDR system instruments the [target module](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_module) so that the calls to the [target functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function) are replaced in it with the calls to special <i>trampoline functions</i>.
+KEDR system instruments the [target module](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-module) so that the calls to the [target functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function) are replaced in it with the calls to special <i>trampoline functions</i>.
 
 
 
-A trampoline function has the same signature as the corresponding target function. When the trampoline function is called, it receives the same argument values as the target function would. The trampoline function calls [pre handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Pre_handler), [replacement function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Replacement_function) and [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler) that can be provided by the user via custom [payload modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Payload_module). If no replacement function is provided, the target function will be called instead.
+A trampoline function has the same signature as the corresponding target function. When the trampoline function is called, it receives the same argument values as the target function would. The trampoline function calls [pre handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#pre-handler), [replacement function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#replacement-function) and [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler) that can be provided by the user via custom [payload modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#payload-module). If no replacement function is provided, the target function will be called instead.
 
 
 ## Replacement function
 
 
-A replacement function is a user-provided function that is called **instead** of the corresponding [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function).
+A replacement function is a user-provided function that is called **instead** of the corresponding [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function).
 
 
 
@@ -63,17 +63,17 @@ A replacement function may do some actions instead of calling the target functio
 
 
 
-If a replacement function should call (unconditionally) target function along with perfoming other actions, it is better to use [pre handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Pre_handler) and/or [post handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler) instead of a replacement function. The point is, several payload modules that need to process the same target function may work together only if no more than one of them replaces this function with another one. The usage of pre and post handlers, however, is not limited this way.
+If a replacement function should call (unconditionally) target function along with perfoming other actions, it is better to use [pre handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#pre-handler) and/or [post handler](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler) instead of a replacement function. The point is, several payload modules that need to process the same target function may work together only if no more than one of them replaces this function with another one. The usage of pre and post handlers, however, is not limited this way.
 
 
 
-The exact signature of the replacement function is described in ["struct kedr\_replace\_pair"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct_kedr_replace_pair). Apart from having the correct signature, KEDR system imposes no additional restrictions on the replacement functions.
+The exact signature of the replacement function is described in ["struct kedr\_replace\_pair"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct-kedr-replace-pair). Apart from having the correct signature, KEDR system imposes no additional restrictions on the replacement functions.
 
 
 ## Pre handler
 
 
-A pre handler is a user-provided function which is called **before** corresponding [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function).
+A pre handler is a user-provided function which is called **before** corresponding [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function).
 
 
 
@@ -85,7 +85,7 @@ The last argument of the replacement function currently contains only `return_ad
 
 
 
-A pre handler may, for example, output the arguments of the function to a trace. Although post handlers seem more suitable for this purpose because they may also output return value of the function, there are situations when a pre handler is preferable (see, for example, ["trace.happensBefore Parameter for Call Monitoring"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#trace.happensBefore_Parameter_for_Call_Monitoring)).
+A pre handler may, for example, output the arguments of the function to a trace. Although post handlers seem more suitable for this purpose because they may also output return value of the function, there are situations when a pre handler is preferable (see, for example, ["trace.happensBefore Parameter for Call Monitoring"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#tracehappensbefore-parameter-for-call-monitoring)).
 
 
 
@@ -103,13 +103,13 @@ In the future, pre handlers and post handlers registered by different payload mo
 </blockquote>
 
 
-The exact signature of a pre handler is described in ["struct kedr\_pre\_pair"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct_kedr_pre_pair). Apart from having the correct signature, KEDR system imposes no additional restrictions on the pre handlers.
+The exact signature of a pre handler is described in ["struct kedr\_pre\_pair"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct-kedr-pre-pair). Apart from having the correct signature, KEDR system imposes no additional restrictions on the pre handlers.
 
 
 ## Post handler
 
 
-A post handler is a user-provided function which is called **after** the corresponding [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function).
+A post handler is a user-provided function which is called **after** the corresponding [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function).
 
 
 
@@ -125,13 +125,13 @@ One common usage of a post handler is to collect function arguments and return v
 
 
 
-The exact signature of a post handler is described in ["struct kedr\_post\_pair"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct_kedr_post_pair). Apart from having the correct signature, KEDR system imposes no additional restrictions on the post handlers.
+The exact signature of a post handler is described in ["struct kedr\_post\_pair"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct-kedr-post-pair). Apart from having the correct signature, KEDR system imposes no additional restrictions on the post handlers.
 
 
 ## Payload module
 
 
-A payload module is a kernel module that actually contains [pre handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Pre_handler), [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler) and [replacement functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Replacement_function) for a particular group of target functions. The core components of KEDR use the information about these handlers when instrumenting the target module.
+A payload module is a kernel module that actually contains [pre handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#pre-handler), [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler) and [replacement functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#replacement-function) for a particular group of target functions. The core components of KEDR use the information about these handlers when instrumenting the target module.
 
 
 
@@ -157,7 +157,7 @@ KEDR allows to perform fault simulation on the target module. The scenarios (whi
 
 
 
-The fault simulation scenarios are defined by the [fault simulation points](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_point) ("What to make fail?") and [fault simulation indicators](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_indicator) ("In what conditions should this fail?").
+The fault simulation scenarios are defined by the [fault simulation points](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-point) ("What to make fail?") and [fault simulation indicators](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-indicator) ("In what conditions should this fail?").
 
 
 ## Fault simulation point
@@ -171,13 +171,13 @@ A scenario for a simulation point may be contrived. Sometimes, it does not even 
 
 
 
-In KEDR, fault simulation points are used in the replacement functions. This allows to simulate failures of the target functions according to user-defined scenarios and to see if the target kernel module handles these failures properly (see ["Fault simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation)). In the normal operation of the target module, such failures can be very rare. Therefore, errors in handling of these failures can be harder to notice and debug. KEDR facilitates checking such paths in the target module.
+In KEDR, fault simulation points are used in the replacement functions. This allows to simulate failures of the target functions according to user-defined scenarios and to see if the target kernel module handles these failures properly (see ["Fault simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation)). In the normal operation of the target module, such failures can be very rare. Therefore, errors in handling of these failures can be harder to notice and debug. KEDR facilitates checking such paths in the target module.
 
 
 ## Fault simulation indicator
 
 
-A fault simulation indicator is usually a function used in a [fault simulation point](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_point) to make a decision, whether to execute "normal" or "error path" in the code. More often than not, it is a boolean function which returns values corresponding to "make fail" and "do not make fail" decisions. One might say that an indicator implements the scenario for a fault simulation point (i.e., it answers to the question, "In what conditions should this fail?").
+A fault simulation indicator is usually a function used in a [fault simulation point](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-point) to make a decision, whether to execute "normal" or "error path" in the code. More often than not, it is a boolean function which returns values corresponding to "make fail" and "do not make fail" decisions. One might say that an indicator implements the scenario for a fault simulation point (i.e., it answers to the question, "In what conditions should this fail?").
 
 
 

@@ -43,7 +43,7 @@ This may take some time. The kernel will be built and installed, and the build f
 It can be useful to make a spare copy of that directory because the contents of `/build/x86-generic/tmp/portage/` may be wiped out when you build some other software for Chromium OS.
 
 ### Code generation tool (kedr\_gen)
-KEDR build system generates the source code of some of its components using [special template files](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#using_gen). For example, the kernel modules that perform fault simulation, memory leak detection and call tracing are created this way from the descriptions of the kernel functions to be intercepted. Code generation is done by **kedr\_gen** tool included in KEDR framework.
+KEDR build system generates the source code of some of its components using [special template files](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#using-gen). For example, the kernel modules that perform fault simulation, memory leak detection and call tracing are created this way from the descriptions of the kernel functions to be intercepted. Code generation is done by **kedr\_gen** tool included in KEDR framework.
 
 **kedr\_gen** should be built before all other components of the framework. When the build and the target machines have the same architecture and use the same compiler toolchain, this is taken care of automatically. However, when building KEDR for Chromium OS, you need to build **kedr\_gen** explicitly:
 

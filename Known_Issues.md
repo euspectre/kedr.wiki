@@ -27,7 +27,7 @@ void some_func(...)
 
 That is, the call to a function that returns `void` is made just before the end of the outer function that also returns `void`. Try to look for such constructs in the source code of the target module and this may help you find the source lines corresponding to the trace records of this kind.
 
-Note that in such situations as described above, call stack information output by memory leak detector ([LeakCheck](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Detecting_Memory_Leaks)) may also be incomplete: the calls to some of the functions affected by this compiler optimization may be missing there.
+Note that in such situations as described above, call stack information output by memory leak detector ([LeakCheck](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#detecting-memory-leaks)) may also be incomplete: the calls to some of the functions affected by this compiler optimization may be missing there.
 
 
 ## False memory leaks when two or more kernel modules are involved

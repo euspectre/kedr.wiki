@@ -2,7 +2,7 @@
 
 Kmemleak is a memory leak detector included in the Linux kernel. Its detailed description can be found [here](http://www.mjmwired.net/kernel/Documentation/kmemleak.txt).
 
-[LeakCheck](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Detecting_Memory_Leaks) from KEDR framework and Kmemleak have different abilities, to some extent. None of these tools is strictly superior to the other one.
+[LeakCheck](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#detecting-memory-leaks) from KEDR framework and Kmemleak have different abilities, to some extent. None of these tools is strictly superior to the other one.
 
 Some of the differences between these two systems are outlined below, in no particular order. Note that these are not just advantages and disadvantages. For each particular use case, it is up to the user to decide which of these tools (or may be some other tool) suits better.
 

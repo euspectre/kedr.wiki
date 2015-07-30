@@ -197,7 +197,7 @@ When KEDR is no longer needed it can be stopped and unloaded too:
 
 ## Detecting Memory Leaks
 
-When you start KEDR with no configuration profile specified, the memory leak detector, [LeakCheck](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Detecting_Memory_Leaks) is loaded. This is the same as if the configuration profile `leak_check.conf` was used.
+When you start KEDR with no configuration profile specified, the memory leak detector, [LeakCheck](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#detecting-memory-leaks) is loaded. This is the same as if the configuration profile `leak_check.conf` was used.
 
 
 
@@ -319,7 +319,7 @@ Address: 0xffff880024285000, size: 4000; stack trace of the allocation:
 
 The line you have commented out in the sources of the module was executed twice (once for each device the module services), so you have got two memory leaks. The call stack shows where the memory blocks were allocated.
 
-If the target module has debug information, you can use, for example, <b><code>objdump</code></b>, <b><code>addr2line</code></b> or <b><code>gdb</code></b> to find out where in the source code of the module this call stack corresponds to (see ["Analyzing the Call Location Information"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Analyzing_the_Call_Location_Information) for details).
+If the target module has debug information, you can use, for example, <b><code>objdump</code></b>, <b><code>addr2line</code></b> or <b><code>gdb</code></b> to find out where in the source code of the module this call stack corresponds to (see ["Analyzing the Call Location Information"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#analyzing-the-call-location-information) for details).
 
 
 
@@ -384,7 +384,7 @@ When you are done with the reports, you can stop KEDR as usual:
 ## Fault Simulation
 
 
-This section shows how to use KEDR for [fault simulation](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation). This way, you can, for example, model a situation when the system is short of free memory or put the target module in some other conditions that relatively seldom take place. The errors in such rarely executed parts of the target module can remain hidden for a long time, KEDR may help reveal them.
+This section shows how to use KEDR for [fault simulation](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation). This way, you can, for example, model a situation when the system is short of free memory or put the target module in some other conditions that relatively seldom take place. The errors in such rarely executed parts of the target module can remain hidden for a long time, KEDR may help reveal them.
 
 
 
@@ -615,7 +615,7 @@ The next (4th line in the listing above) line contains information about the fir
 
 <blockquote><font><b><u>Note</u></b></font>
 
-<code>([&lt;ffffffffa00e70b9&gt;] init+0xb9)</code> specifies the memory address of that call to <code>__kmalloc</code> (0xffffffffa00e70b9). To be exact, it is the address of the next instruction after that call. <code>init+0xb9</code> indicates that the call instruction is located in "init" area of the module (in a function marked with <code>__init</code> in the source code) right before the offset <code>0xb9</code>. If the target module has debug information, this allows to determine the place in the source code of the module where the call is made. This may significantly simplify the analysis of the trace. The detailed explanation of how to analyze the trace and find the fragments of the source code corresponding to the trace records is given in <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Analyzing_the_Call_Location_Information'>"Analyzing the Call Location Information"</a>.<br>
+<code>([&lt;ffffffffa00e70b9&gt;] init+0xb9)</code> specifies the memory address of that call to <code>__kmalloc</code> (0xffffffffa00e70b9). To be exact, it is the address of the next instruction after that call. <code>init+0xb9</code> indicates that the call instruction is located in "init" area of the module (in a function marked with <code>__init</code> in the source code) right before the offset <code>0xb9</code>. If the target module has debug information, this allows to determine the place in the source code of the module where the call is made. This may significantly simplify the analysis of the trace. The detailed explanation of how to analyze the trace and find the fragments of the source code corresponding to the trace records is given in <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#analyzing-the-call-location-information'>"Analyzing the Call Location Information"</a>.<br>
 </blockquote>
 
 

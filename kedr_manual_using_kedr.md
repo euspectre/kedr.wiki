@@ -76,7 +76,7 @@ If necessary, several `-f` and `-c` options can be specified.
 #### kedr start
 
 
-<b><code>kedr start</code></b> first loads `KEDR core` with "target\_name" parameter equal to _target\_name_. Then it processes the configuration file in the "on\_load" mode and executes all resulting strings. The configuration file is the default one or the one prepared based on the options of the command (see ["Options"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Options)). That is, KEDR is now configured to operate on the module named _target\_name_.
+<b><code>kedr start</code></b> first loads `KEDR core` with "target\_name" parameter equal to _target\_name_. Then it processes the configuration file in the "on\_load" mode and executes all resulting strings. The configuration file is the default one or the one prepared based on the options of the command (see ["Options"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#options)). That is, KEDR is now configured to operate on the module named _target\_name_.
 
 
 
@@ -168,7 +168,7 @@ The configuration file is treated as an ordered list of lines each of which has 
 
 
 
-Besides that, empty lines as well as the lines containing only spaces and lines starting with `#` character are allowed and ignored when the [control tool](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#General) processes the configuration file.
+Besides that, empty lines as well as the lines containing only spaces and lines starting with `#` character are allowed and ignored when the [control tool](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#general) processes the configuration file.
 
 
 
@@ -180,7 +180,7 @@ A line containing _shell-command_ preceded by `on_unload` is executed in "on\_un
 
 
 
-"on\_load" and "on\_unload" modes are described in ["Description"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Description).
+"on\_load" and "on\_unload" modes are described in ["Description"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#description).
 
 
 
@@ -208,7 +208,7 @@ where _module-filename_ is the absolute path to the module, is actually equivale
 `on_unload` rmmod _module-filename_
 
 
-`payload` keyword at the start of the line has same meaning as `module` but also marks _module-name_ or _module-filename_ as a [payload module](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Payload_module).
+`payload` keyword at the start of the line has same meaning as `module` but also marks _module-name_ or _module-filename_ as a [payload module](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#payload-module).
 
 
 
@@ -394,7 +394,7 @@ kedr stop
 ```
 
 
-See also ["Call Monitoring (Call Tracing)"](https://github.com/euspectre/kedr/wiki/kedr_manual_getting_started#Call_Monitoring_(Call_Tracing)).
+See also ["Call Monitoring (Call Tracing)"](https://github.com/euspectre/kedr/wiki/kedr_manual_getting_started#call-monitoring-call-tracing).
 
 
 ## How KEDR Works
@@ -426,7 +426,7 @@ KEDR core (<i>"Loading Detector"</i> and <i>"Call Instrumentation Facilities"</i
 
 
 
-When the target has been loaded but before it begins its initialization, KEDR core takes control and instruments it, that is, it changes the memory image of that module in a special way. In particular, the calls to the functions that should be intercepted ([target functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function)) are replaced with the calls to the [trampolines](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Trampoline). A trampoline is a special function with the same signature as the corresponding target function. These trampolines call [pre handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Pre_handler), [replacement functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Replacement_function) and [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler) provided by [payload modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Payload_module). A payload module should register itself with KEDR core for this to work.
+When the target has been loaded but before it begins its initialization, KEDR core takes control and instruments it, that is, it changes the memory image of that module in a special way. In particular, the calls to the functions that should be intercepted ([target functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function)) are replaced with the calls to the [trampolines](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#trampoline). A trampoline is a special function with the same signature as the corresponding target function. These trampolines call [pre handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#pre-handler), [replacement functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#replacement-function) and [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler) provided by [payload modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#payload-module). A payload module should register itself with KEDR core for this to work.
 
 
 
@@ -435,13 +435,13 @@ After the instrumentation is done, the target module is allowed to begin its ini
 
 
 The actual analysis of the target kernel module is performed by
-[payload modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Payload_module) of different types.
+[payload modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#payload-module) of different types.
 
 
 
-If the target module tries to call a function which one of the payload modules is interested in ([target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function)), that payload module takes control before and after it while executing the corresponding [pre handler(s)](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Pre_handler) and/or [post handler(s)](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler). This way, the payload
+If the target module tries to call a function which one of the payload modules is interested in ([target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function)), that payload module takes control before and after it while executing the corresponding [pre handler(s)](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#pre-handler) and/or [post handler(s)](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler). This way, the payload
 module can get access to the arguments and the return value of the target function. In addition,
-the payload module can register a [replacement function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Replacement_function) that will be called instead of that target function. This allows to change the behaviour of the target module, for
+the payload module can register a [replacement function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#replacement-function) that will be called instead of that target function. This allows to change the behaviour of the target module, for
 example, to make it look like the target function has failed.
 
 
@@ -475,13 +475,13 @@ and can then be analyzed by user-space applications.<br>
 </li>
 <li>
 
-...And much more (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Implementing_Custom_Types_of_Analysis'>"Implementing Custom Types of Analysis"</a>).<br>
+...And much more (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#implementing-custom-types-of-analysis'>"Implementing Custom Types of Analysis"</a>).<br>
 <br>
 </li>
 </ul>
 
 When loaded, payload modules register themselves with the KEDR core - see
-["API for Payload Modules"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#API_for_Payload_Modules).
+["API for Payload Modules"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#api-for-payload-modules).
 
 
 
@@ -503,9 +503,9 @@ Note that the term "API" is used here in a rather broad sense. Currently, it is 
 </blockquote>
 
 
-[KEDR control tool](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Controlling_KEDR) makes sure each
+[KEDR control tool](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#controlling-kedr) makes sure each
 component of KEDR is loaded in proper order and with proper parameters. It does roughly the following
-(the more precise description is available in ["Controlling KEDR"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Controlling_KEDR)):
+(the more precise description is available in ["Controlling KEDR"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#controlling-kedr)):
 
 
 <ol><li>
@@ -516,20 +516,20 @@ Loads the <code>KEDR core</code> responsible to keep track of payload modules an
 <li>
 
 Loads the payload modules listed in the configuration file. Each payload<br>
-module should register itself with the KEDR core by calling <code>kedr_payload_register</code> (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#API_for_Payload_Modules'>"API for Payload Modules"</a>), this is usually done in its init function. From<br>
+module should register itself with the KEDR core by calling <code>kedr_payload_register</code> (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#api-for-payload-modules'>"API for Payload Modules"</a>), this is usually done in its init function. From<br>
 this moment, KEDR begins watching for the specified target module<br>
-to load (see also <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_getting_started#Getting_Started'>"Getting Started"</a>).<br>
+to load (see also <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_getting_started#getting-started'>"Getting Started"</a>).<br>
 <br>
 </li>
 </ol>
 
-When the analysis is done, the [KEDR control tool](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Controlling_KEDR) unloads the modules mentioned above, in appropriate order.
+When the analysis is done, the [KEDR control tool](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#controlling-kedr) unloads the modules mentioned above, in appropriate order.
 
 
 ### Setting the name of the target module
 
 
-As it was described above, the name of the target module is usually set as a parameter to [KEDR control tool](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Controlling_KEDR). You can also change the target name when KEDR is already loaded. To do this, write the new name to `/sys/module/kedr/parameters/target_name`. Note that this is only allowed when neither the previous target module nor the intended one are loaded.
+As it was described above, the name of the target module is usually set as a parameter to [KEDR control tool](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#controlling-kedr). You can also change the target name when KEDR is already loaded. To do this, write the new name to `/sys/module/kedr/parameters/target_name`. Note that this is only allowed when neither the previous target module nor the intended one are loaded.
 
 
 
@@ -545,7 +545,7 @@ Note that if the name of the target module contains dash characters (<code>'-'</
 ## Call Monitoring (Call Tracing)
 
 
-Call monitoring facilities provided by KEDR allow to collect data about the calls to the functions of interest (target functions) made by a kernel module. In this case, [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler) are registered for some set of kernel functions. Each post handler simply outputs the arguments and return value of the [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function) to a trace.
+Call monitoring facilities provided by KEDR allow to collect data about the calls to the functions of interest (target functions) made by a kernel module. In this case, [post handlers](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler) are registered for some set of kernel functions. Each post handler simply outputs the arguments and return value of the [target function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function) to a trace.
 
 
 
@@ -555,12 +555,12 @@ utility does for user-space applications.
 
 <blockquote><font><b><u>Note</u></b></font>
 
-For some functions, <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Post_handler'>pre handlers</a> are used instead of the post handlers. This helps produce a correct trace in case of multithreaded execution (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#trace.happensBefore_Parameter_for_Call_Monitoring'>"trace.happensBefore Parameter for Call Monitoring"</a>).<br>
+For some functions, <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler'>pre handlers</a> are used instead of the post handlers. This helps produce a correct trace in case of multithreaded execution (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#tracehappensbefore-parameter-for-call-monitoring'>"trace.happensBefore Parameter for Call Monitoring"</a>).<br>
 <br>
 </blockquote>
 
 
-KEDR provides a set of payload modules that perform call monitoring. They collect information about which kernel functions were called by the target module and in what order, about the parameters passed to these functions and about the return values. This information is output to a trace and can then be used by user-space applications in runtime with the help of [kedr\_capture\_trace](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Capturing_the_Trace) tool.
+KEDR provides a set of payload modules that perform call monitoring. They collect information about which kernel functions were called by the target module and in what order, about the parameters passed to these functions and about the return values. This information is output to a trace and can then be used by user-space applications in runtime with the help of [kedr\_capture\_trace](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#capturing-the-trace) tool.
 
 
 
@@ -617,7 +617,7 @@ called_<function-name>: (<call_address>) arguments(<arguments-list>), result:<va
 
 
 
-If you would like to find the lines in the source code of the target module corresponding to the addresses given in the trace records, see ["Analyzing the Call Location Information"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Analyzing_the_Call_Location_Information) for details.
+If you would like to find the lines in the source code of the target module corresponding to the addresses given in the trace records, see ["Analyzing the Call Location Information"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#analyzing-the-call-location-information) for details.
 
 
 
@@ -629,7 +629,7 @@ target_session_<begins|ends>: target_module: "<target-module-name>"
 ```
 
 
-Only calls to the subset of all kernel functions are detected. This subset however can be extended easily by implementing your own modules (see ["Writing Custom Payloads for Call Monitoring"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Writing_Custom_Payloads_for_Call_Monitoring)). The complete list of the default payload modules that can currently be used for call monitoring and the lists of the functions processed by each module are provided in ["List of Functions"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#List_of_Functions).
+Only calls to the subset of all kernel functions are detected. This subset however can be extended easily by implementing your own modules (see ["Writing Custom Payloads for Call Monitoring"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#writing-custom-payloads-for-call-monitoring)). The complete list of the default payload modules that can currently be used for call monitoring and the lists of the functions processed by each module are provided in ["List of Functions"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#list-of-functions).
 
 
 ## Fault Simulation
@@ -661,7 +661,7 @@ It is possible to restrict fault simulation even more, to handling of only those
 </blockquote>
 
 
-During fault simulation, [replacement functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Replacement_function) are registered for some set of [target functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Target_function). Each replacement function may call the target function or perform some set of actions. The former variant is referred to as "normal execution", the latter is referred to as "fault simulation", it usually looks like a failure in this function from the the caller's point of view. A replacement function uses a [fault simulation point](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_point) to choose among these variants. That is, it calls a special [indicator function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_indicator) and decides based on its return value whether to call the corresponding target function normally or simulate its failure. In the latter case, the target function is often not called at all, just the appropriate value is returned (as if it was returned by the target function).
+During fault simulation, [replacement functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#replacement-function) are registered for some set of [target functions](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function). Each replacement function may call the target function or perform some set of actions. The former variant is referred to as "normal execution", the latter is referred to as "fault simulation", it usually looks like a failure in this function from the the caller's point of view. A replacement function uses a [fault simulation point](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-point) to choose among these variants. That is, it calls a special [indicator function](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-indicator) and decides based on its return value whether to call the corresponding target function normally or simulate its failure. In the latter case, the target function is often not called at all, just the appropriate value is returned (as if it was returned by the target function).
 
 
 
@@ -669,11 +669,11 @@ In KEDR, the replacement functions and fault simulation scenarios are  independe
 
 
 
-The default fault simulation scenario is <i>"never simulate failures"</i>. So all the fault simulation [payload modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Payload_module) do not change behaviour of original functions. To manage scenarios, each payload module creates one or more directories in debugfs like `/sys/kernel/debug/kedr_fault_simulation/points/<point-name>`, where `<point-name>` is the name of the fault simulation point (it is assumed here that debugfs filesystem is mounted to `/sys/kernel/debug`). The names of fault simulation points are usually the same as the names of the corresponding target functions but may also differ from those. That is, fault simulation can be controlled separately for each target function.
+The default fault simulation scenario is <i>"never simulate failures"</i>. So all the fault simulation [payload modules](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#payload-module) do not change behaviour of original functions. To manage scenarios, each payload module creates one or more directories in debugfs like `/sys/kernel/debug/kedr_fault_simulation/points/<point-name>`, where `<point-name>` is the name of the fault simulation point (it is assumed here that debugfs filesystem is mounted to `/sys/kernel/debug`). The names of fault simulation points are usually the same as the names of the corresponding target functions but may also differ from those. That is, fault simulation can be controlled separately for each target function.
 
 
 
-In each such directory, there is at least file `current_indicator` containing the name of the [fault simulation indicator](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#Fault_simulation_indicator), currently used for the function. You can consider fault simulation indicator a function which is called whenever the payload module needs to decide whether to simulate a failure of the target function. If the indicator function returns nonzero, a failure will be simulated. You might say that an indicator **implements** a fault simulation scenario. Reading from file `current_indicator` gives the name of the currently used indicator. Writing a name of some indicator to this file sets this indicator for the function.
+In each such directory, there is at least file `current_indicator` containing the name of the [fault simulation indicator](https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-indicator), currently used for the function. You can consider fault simulation indicator a function which is called whenever the payload module needs to decide whether to simulate a failure of the target function. If the indicator function returns nonzero, a failure will be simulated. You might say that an indicator **implements** a fault simulation scenario. Reading from file `current_indicator` gives the name of the currently used indicator. Writing a name of some indicator to this file sets this indicator for the function.
 
 
 
@@ -942,11 +942,11 @@ For example, the fault simulation point `kmalloc` is used not only by `__kmalloc
 
 
 
-Full list of standard fault simulation scenarios is provided in ["Standard Fault Simulation Scenarios"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#Standard_Fault_Simulation_Scenarios). If you would like to extend "common" indicator to support more types of functions, see ["Writing Custom Scenarios for Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Writing_Custom_Scenarios_for_Fault_Simulation).
+Full list of standard fault simulation scenarios is provided in ["Standard Fault Simulation Scenarios"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#standard-fault-simulation-scenarios). If you would like to extend "common" indicator to support more types of functions, see ["Writing Custom Scenarios for Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#writing-custom-scenarios-for-fault-simulation).
 
 
 
-List of all functions available for fault simulation by standard set of fault simulation payloads is provided in ["List of Functions"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#List_of_Functions). If you would like to create a payload module to perform fault simulation for other functions, see ["Writing Custom Payloads for Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Writing_Custom_Payloads_for_Fault_Simulation).
+List of all functions available for fault simulation by standard set of fault simulation payloads is provided in ["List of Functions"](https://github.com/euspectre/kedr/wiki/kedr_manual_reference#list-of-functions). If you would like to create a payload module to perform fault simulation for other functions, see ["Writing Custom Payloads for Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#writing-custom-payloads-for-fault-simulation).
 
 
 <blockquote><font><b><u>Note</u></b></font>
@@ -1143,7 +1143,7 @@ To be exact, each address corresponds to the instruction following the relevant 
 
 Addr2line, GDB, Objdump or some other tools of this kind can be used to locate the
 places in the source code corresponding to the entries in the stack traces.
-The detailed description can be found, for example, in ["Analyzing the Call Location Information"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Analyzing_the_Call_Location_Information).
+The detailed description can be found, for example, in ["Analyzing the Call Location Information"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#analyzing-the-call-location-information).
 
 
 
@@ -1156,7 +1156,7 @@ resolution is done when "init" area has already been dropped from memory.
 
 
 Using the the start address of the "init" area that `info` file shows and
-the technique described in ["Analyzing the Call Location Information"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Analyzing_the_Call_Location_Information) referred to above, you can
+the technique described in ["Analyzing the Call Location Information"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#analyzing-the-call-location-information) referred to above, you can
 overcome this.
 
 
@@ -1167,7 +1167,7 @@ The parameters of the core LeakCheck module are described below.
 
 
 
-If you would like to change the values of these parameters, copy the default [configuration file](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Configuration_file)
+If you would like to change the values of these parameters, copy the default [configuration file](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#configuration-file)
 for LeakCheck to a directory of your choice and add `<parameter_name>=<value>` to the line for `kedr_leak_check.ko` module there. Then you can specify the path to the resulting configuration file when starting KEDR.
 
 
@@ -1340,7 +1340,7 @@ target or stop KEDR.
 
 
 
-For the present, the tool monitors the usage of several dozens of kernel functions that allocate and deallocate memory. However, if the target module uses some other functions for this purpose,  LeakCheck will not notice that. It is possible to add support for more functions to LeakCheck or provide some other workaround based on [LeakCheck API](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#API).
+For the present, the tool monitors the usage of several dozens of kernel functions that allocate and deallocate memory. However, if the target module uses some other functions for this purpose,  LeakCheck will not notice that. It is possible to add support for more functions to LeakCheck or provide some other workaround based on [LeakCheck API](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#api).
 
 
 
@@ -1350,7 +1350,7 @@ Besides that, if the target module allocates a memory block but it is another mo
 ## Analyzing the Call Location Information
 
 
-This section describes some techniques that can be useful when analyzing the call stack information as well as traces output by call monitoring plugins. The techniques can also be used when analyzing the results of [memory leak detection](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Detecting_Memory_Leaks). In particular, it is shown below how to find out which place in the source code of the target module each particular trace record or address in the binary code corresponds to and [how to obtain call stack](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Obtaining_the_Call_Stack) for a call of interest.
+This section describes some techniques that can be useful when analyzing the call stack information as well as traces output by call monitoring plugins. The techniques can also be used when analyzing the results of [memory leak detection](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#detecting-memory-leaks). In particular, it is shown below how to find out which place in the source code of the target module each particular trace record or address in the binary code corresponds to and [how to obtain call stack](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#obtaining-the-call-stack) for a call of interest.
 
 
 <blockquote><font><b><u>Note</u></b></font>
@@ -1686,7 +1686,7 @@ So we can see from the above listing that the trace records corresponds to the c
 
 <blockquote><font><b><u>Note</u></b></font>
 
-The technique described below is quite easy to use. Still, to understand it better, it is recommended that you familiarize yourself first with the instructions on how to create custom payload modules using template-based code generation and fault simulation infrastructure (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Customizing_and_Extending_KEDR'>"Customizing and Extending KEDR"</a>).<br>
+The technique described below is quite easy to use. Still, to understand it better, it is recommended that you familiarize yourself first with the instructions on how to create custom payload modules using template-based code generation and fault simulation infrastructure (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#customizing-and-extending-kedr'>"Customizing and Extending KEDR"</a>).<br>
 <br>
 <br>
 <br>
@@ -1735,7 +1735,7 @@ Assuming that the above situation is reproducible, let us try to obtain the call
 
 
 
-As it is mentioned in ["Writing Custom Payloads for Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Writing_Custom_Payloads_for_Fault_Simulation), the "point and indicator" infrastructure provided by KEDR for fault simulation, can be used for other purposes as well. Actually, it supports altering the behaviour of the target module according to a scenario chosen by the user (see also ["Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Fault_Simulation)). That is exactly what we need: each time `__kmalloc()` is called in the context of the specified process (or process tree), current call stack should be output, say, to the system log and the execution of the target module should then continue normally. To develop payload module `payload_dump_stack` that implements that, we can follow the steps described in ["Writing Custom Payloads for Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#Writing_Custom_Payloads_for_Fault_Simulation).
+As it is mentioned in ["Writing Custom Payloads for Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#writing-custom-payloads-for-fault-simulation), the "point and indicator" infrastructure provided by KEDR for fault simulation, can be used for other purposes as well. Actually, it supports altering the behaviour of the target module according to a scenario chosen by the user (see also ["Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#fault-simulation)). That is exactly what we need: each time `__kmalloc()` is called in the context of the specified process (or process tree), current call stack should be output, say, to the system log and the execution of the target module should then continue normally. To develop payload module `payload_dump_stack` that implements that, we can follow the steps described in ["Writing Custom Payloads for Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_extend#writing-custom-payloads-for-fault-simulation).
 
 
 
@@ -1848,11 +1848,11 @@ Now that we have got the stack trace for that call, it will probably be easier t
 
 
 
-If there are still too many calls to the target functions made from in the context of a given process, one might want to filter the calls further to avoid filling the system log with lots of call stacks. We could instruct our system to trigger stack dump only for the call with a given number, or for the first N calls, or only for the calls where `size` parameter is 36, etc. All features of fault simulation scenarios can be used here (see ["Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Fault_Simulation)).
+If there are still too many calls to the target functions made from in the context of a given process, one might want to filter the calls further to avoid filling the system log with lots of call stacks. We could instruct our system to trigger stack dump only for the call with a given number, or for the first N calls, or only for the calls where `size` parameter is 36, etc. All features of fault simulation scenarios can be used here (see ["Fault Simulation"](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#fault-simulation)).
 
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that as far as detection of memory leaks is concerned, <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#Detecting_Memory_Leaks'>the special plugin</a> provided by KEDR for this purpose automatically obtains call stack information for spurious memory allocations and deallocations. So it is not actually necessary to apply the technique described above when analyzing memory leaks. This example is here to demonstrate that "point and indicator" can be reused to obtain the desired information as well.<br>
+Note that as far as detection of memory leaks is concerned, <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#detecting-memory-leaks'>the special plugin</a> provided by KEDR for this purpose automatically obtains call stack information for spurious memory allocations and deallocations. So it is not actually necessary to apply the technique described above when analyzing memory leaks. This example is here to demonstrate that "point and indicator" can be reused to obtain the desired information as well.<br>
 <br>
 </blockquote>

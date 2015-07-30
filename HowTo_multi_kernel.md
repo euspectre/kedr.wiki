@@ -45,7 +45,7 @@ That build should be performed for every kernel you want to use KEDR for.
 ## Additional configuration parameters
 
 Normally, every additional parameter, specified for common build, should be also specified with same value for every per-kernel build. For example, parameters below should be precisely same for common build all per-kernel builds:
-  * installation prefix (CMAKE\_INSTALL\_PREFIX, also see [below](https://github.com/euspectre/kedr/wiki/HowTo_multi_kernel#Installation_prefixes_for_multi-kernel_builds))
+  * installation prefix (CMAKE\_INSTALL\_PREFIX, also see [below](https://github.com/euspectre/kedr/wiki/HowTo_multi_kernel#installation-prefixes-for-multi-kernel-builds))
   * options which control components existence(KEDR\_TRACE, KEDR\_LEAK\_CHECK)
   * options which control payloads existence(KEDR\_STANDARD\_FSIM\_PAYLOADS, KEDR\_STANDARD\_CALLM\_PAYLOADS)
   * payloads tuning (KEDR\_ENABLE\_CALLER\_ADDRESS)
@@ -55,9 +55,9 @@ Note, that per-kernel build knows nothing about configuration parameters for com
 Nevertheless, some parameters may be passed independently to common build and per-kernel ones:
   * CMAKE\_CXX\_FLAGS (affects only common build)
   * KBUILD\_C\_FLAGS, KEDR\_USE\_SPARSE (affects only per-kernel build)
-  * KEDR\_GEN (does not affect on installation itself, also see [below](https://github.com/euspectre/kedr/wiki/HowTo_multi_kernel#How_to_not_compile_kedr_gen_in_every_per-kernel_build))
-  * WITH\_TESTING (all tests are built in per-kernel build, also see [below](https://github.com/euspectre/kedr/wiki/HowTo_multi_kernel#Testing_and_multi-kernel_builds))
-  * CMAKE\_SYSTEM\_VERSION (affects only per-kernel build, also see [below](https://github.com/euspectre/kedr/wiki/HowTo_multi_kernel#Cross_compilation_and_multi-kernel_builds))
+  * KEDR\_GEN (does not affect on installation itself, also see [below](https://github.com/euspectre/kedr/wiki/HowTo_multi_kernel#how-to-not-compile-kedr-gen-in-every-per-kernel-build))
+  * WITH\_TESTING (all tests are built in per-kernel build, also see [below](https://github.com/euspectre/kedr/wiki/HowTo_multi_kernel#testing-and-multi-kernel-builds))
+  * CMAKE\_SYSTEM\_VERSION (affects only per-kernel build, also see [below](https://github.com/euspectre/kedr/wiki/HowTo_multi_kernel#cross-compilation-and-multi-kernel-builds))
 
 # Hints and Caveats
 
