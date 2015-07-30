@@ -3,7 +3,7 @@
 Here is a step-by-step tutorial on how to build and install KernelStrider and use it with [ThreadSanitizer](http://code.google.com/p/data-race-test/) to reveal data races in a Linux kernel module. The tutorial also shows how to use dynamic annotations to assist the race detector and eliminate false positives.
 
 <blockquote><i>
-Note. This tutorial describes how to use the version of KernelStrider available in [the repository](https://github.com/euspectre/kernel-strider). If you need a tutorial that corresponds to a given release of KernelStrider, <b>doc/tutorial.txt</b> in its sources.
+Note. This tutorial describes how to use the version of KernelStrider available in <a href='https://github.com/euspectre/kernel-strider'>the repository</a>. If you need a tutorial that corresponds to a given release of KernelStrider, <b>doc/tutorial.txt</b> in its sources.
 </i></blockquote>
 
 # Overview
