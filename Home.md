@@ -13,9 +13,16 @@ Latest release: [KEDR 0.5](https://www.dropbox.com/s/1q8b4gjchq3mdz3/kedr-0.5.ta
 
 You can also use the latest code [from the repository](https://github.com/euspectre/kedr). Bug fixes get there first, as well as support for newer kernel versions.
 
+### Finding Data Races
+
+If you are looking for a tool to find data races in the Linux kernel, [KernelStrider](https://github.com/euspectre/kedr/wiki/KernelStrider) might be helpful. The source code is [here](https://github.com/euspectre/kernel-strider).
+
+It is planned to include it into some future version of KEDR, but, for now, it is a separate tool.
+
+
 ### More Info
 
-If you are looking for a step-by-step tutorial that allows to quickly learn how to use KEDR to monitor function calls, simulate memory allocation failures and detect memory leaks, then [here it is](https://github.com/euspectre/kedr/wiki/kedr_manual_getting_started).
+Here is [a step-by-step tutorial](https://github.com/euspectre/kedr/wiki/kedr_manual_getting_started) that allows to quickly learn how to use KEDR to monitor function calls, simulate memory allocation failures and detect memory leaks.
 
 If you have questions, suggestions, proposals, etc., concerning KEDR
 framework, feel free to join ["kedr-discuss" Google Group](http://groups.google.com/group/kedr-discuss) and write us a message. Note that only the members of that group may post messages there.
