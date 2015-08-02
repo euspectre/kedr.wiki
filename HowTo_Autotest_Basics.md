@@ -2,6 +2,8 @@
 
 # KEDR and Autotest
 
+> This guide has not been updated for a long time and may or may not be obsolete.
+
 Here we describe how to use KEDR in conjunction with [Autotest](http://autotest.github.com/). We assume that the readers are already familiar with Autotest itself, with how to write tests for it and how to run them.
 
 There are two different use cases considered below:
