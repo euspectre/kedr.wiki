@@ -149,23 +149,9 @@ In its <b><code>start</code></b>, <b><code>stop</code></b> and <b><code>restart<
 
 The configuration file is treated as an ordered list of lines each of which has one of the following forms:
 
-<ul><li>
-
-<code>on_load</code> <i>shell-command</i>
-
-<blockquote></li>
-<li></blockquote>
-
-<code>on_unload</code> <i>shell-command</i>
-
-<blockquote></li>
-<li></blockquote>
-
-<code>module</code> | <code>payload</code> <i>module-name</i> | <i>module-filename</i> [<i>parameters...</i>]
-
-<blockquote></li>
-</ul></blockquote>
-
+* `on_load` _shell-command_
+* `on_unload` _shell-command_
+* `module` | `payload` _module-name_ | _module-filename_ [_parameters..._]
 
 
 Besides that, empty lines as well as the lines containing only spaces and lines starting with `#` character are allowed and ignored when the [control tool](https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#general) processes the configuration file.
