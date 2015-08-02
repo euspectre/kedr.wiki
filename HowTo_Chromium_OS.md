@@ -2,6 +2,8 @@
 
 # KEDR and Chromium OS
 
+> This guide has not been updated for a long time and may or may not be obsolete.
+
 Here we describe how to build KEDR for [Chromium OS](http://www.chromium.org/chromium-os). We assume that the readers already know how to build Chromium OS itself, how to use the special chroot environment, etc.
 
 When building software for Chromium OS, one needs to distinguish two systems (usually, different machines):
