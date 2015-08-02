@@ -454,53 +454,53 @@ Also note that ThreadSanitizer may report not all races between accesses to a gi
 The report you have obtained this time is likely to contain the following 3 warnings:
 
 <pre>
-[W1]<br>
-WARNING: Possible data race during read of size 8 at 0xffff88003795ab80:<br>
-T2 (L{L1}):<br>
-#0  sample_open (module.c:81):<br>
-Concurrent write(s) happened at (OR AFTER) these points:<br>
-T1 (L{}):<br>
-#0  sample_init_module (module.c:203):<br>
-Location 0xffff88003795ab80 is 0 bytes inside a block<br>
-starting at 0xffff88003795ab80 of size 16 allocated by T1 from heap:<br>
-#0  kmalloc (slab_def.h:161)<br>
-#0  kzalloc (slab.h:340)<br>
-#1  sample_init_module (module.c:174)<br>
-Locks involved in this report (reporting last lock sites): {L1}<br>
-L1 (0xffffffffa01500e0)<br>
-#0  sample_open (module.c:79):<br>
-<br>
-[W2]<br>
-WARNING: Possible data race during write of size 1 at 0xffff8800347f6700:<br>
-T2 (L{L1}):<br>
-#0  sample_open (module.c:81):<br>
-Concurrent write(s) happened at (OR AFTER) these points:<br>
-T1 (L{}):<br>
-#0  sample_init_module (module.c:203):<br>
-Location 0xffff8800347f6700 is 0 bytes inside a block<br>
-starting at 0xffff8800347f6700 of size 38 allocated by T1 from heap:<br>
-#0  kmalloc (slab_def.h:161)<br>
-#0  kzalloc (slab.h:340)<br>
-#1  sample_init_module (module.c:203):<br>
-Locks involved in this report (reporting last lock sites): {L1}<br>
-L1 (0xffffffffa01500e0)<br>
-#0  sample_open (module.c:79):<br>
-<br>
-[W3]<br>
-WARNING: Possible data race during read of size 4 at 0xffff88003795ab88:<br>
-T3 (L{}):<br>
-#0  sample_open (module.c:76):<br>
-Concurrent write(s) happened at (OR AFTER) these points:<br>
-T2 (L{L1}):<br>
-#0  sample_open (module.c:80):<br>
-Location 0xffff88003795ab88 is 8 bytes inside a block<br>
-starting at 0xffff88003795ab80 of size 16 allocated by T1 from heap:<br>
-#0  kmalloc (slab_def.h:161)<br>
-#0  kzalloc (slab.h:340)<br>
-#1  sample_init_module (module.c:174)<br>
-Locks involved in this report (reporting last lock sites): {L1}<br>
-L1 (0xffffffffa01500e0)<br>
-#0  sample_read (module.c:127):<br>
+[W1]
+WARNING: Possible data race during read of size 8 at 0xffff88003795ab80:
+T2 (L{L1}):
+#0  sample_open (module.c:81):
+Concurrent write(s) happened at (OR AFTER) these points:
+T1 (L{}):
+#0  sample_init_module (module.c:203):
+Location 0xffff88003795ab80 is 0 bytes inside a block
+starting at 0xffff88003795ab80 of size 16 allocated by T1 from heap:
+#0  kmalloc (slab_def.h:161)
+#0  kzalloc (slab.h:340)
+#1  sample_init_module (module.c:174)
+Locks involved in this report (reporting last lock sites): {L1}
+L1 (0xffffffffa01500e0)
+#0  sample_open (module.c:79):
+
+[W2]
+WARNING: Possible data race during write of size 1 at 0xffff8800347f6700:
+T2 (L{L1}):
+#0  sample_open (module.c:81):
+Concurrent write(s) happened at (OR AFTER) these points:
+T1 (L{}):
+#0  sample_init_module (module.c:203):
+Location 0xffff8800347f6700 is 0 bytes inside a block
+starting at 0xffff8800347f6700 of size 38 allocated by T1 from heap:
+#0  kmalloc (slab_def.h:161)
+#0  kzalloc (slab.h:340)
+#1  sample_init_module (module.c:203):
+Locks involved in this report (reporting last lock sites): {L1}
+L1 (0xffffffffa01500e0)
+#0  sample_open (module.c:79):
+
+[W3]
+WARNING: Possible data race during read of size 4 at 0xffff88003795ab88:
+T3 (L{}):
+#0  sample_open (module.c:76):
+Concurrent write(s) happened at (OR AFTER) these points:
+T2 (L{L1}):
+#0  sample_open (module.c:80):
+Location 0xffff88003795ab88 is 8 bytes inside a block
+starting at 0xffff88003795ab80 of size 16 allocated by T1 from heap:
+#0  kmalloc (slab_def.h:161)
+#0  kzalloc (slab.h:340)
+#1  sample_init_module (module.c:174)
+Locks involved in this report (reporting last lock sites): {L1}
+L1 (0xffffffffa01500e0)
+#0  sample_read (module.c:127):
 </pre>
 
 Let us analyze these warnings one by one.
@@ -588,4 +588,4 @@ To avoid it, pr\_info() should be moved after "mutex\_lock(&some\_lock)" at line
 ---
 
 
-So, you have found 3 real data races in "buggy01" module with the help of KernelStrider and ThreadSanitizer during this tutorial.
+Congratulations! You have found 3 real data races in "buggy01" module with the help of KernelStrider and ThreadSanitizer during this tutorial.
