@@ -2,9 +2,9 @@
 
 Here is a step-by-step tutorial on how to build and install KernelStrider and use it with [ThreadSanitizer](http://code.google.com/p/data-race-test/) to reveal data races in a Linux kernel module. The tutorial also shows how to use dynamic annotations to assist the race detector and eliminate false positives.
 
-<blockquote><i>
+<blockquote>
 Note. This tutorial describes how to use the version of KernelStrider available in <a href='https://github.com/euspectre/kernel-strider'>the repository</a>. If you need a tutorial that corresponds to a given release of KernelStrider, <b>doc/tutorial.txt</b> in its sources.
-</i></blockquote>
+</blockquote>
 
 # Overview
 
@@ -15,13 +15,14 @@ http://code.google.com/p/data-race-test/
 
 Currently, KernelStrider can be used on x86 systems only, both 32-bit and 64-bit systems are supported.
 
-<font color='#f00'><b>IMPORTANT</b></font>
+<blockquote><b>IMPORTANT</b>
 
 It is not recommended to use KernelStrider on the machines holding important data or providing important services.
 
 Main components of KernelStrider operate in the kernel space. The system instruments the modules under analysis, collects information about how these modules operate and allows to change their behavior. This creates both a security hole and a potential for system instability, especially if the kernel modules under analysis are faulty.
 
 There is no warranty. If you use KernelStrider, you do so at your own risk.
+</blockquote>
 
 # Prerequisites
 
@@ -90,12 +91,12 @@ Here we assume the top working directory is /home/user/temp. Create a build dire
 <pre>
 $ mkdir build
 $ cd build
-$ cmake <path_to_KernelStrider_sources>
+$ cmake &lt;path_to_KernelStrider_sources&gt;
 </pre>
 By default, KernelStrider is configured to be installed to /usr/local tree. If you would like to install it to another location, say, /home/user/apps, run CMake as follows instead:
 <pre>
 $ cmake -DCMAKE_INSTALL_PREFIX=/home/user/apps \
-<path_to_KernelStrider_sources>
+&lt;path_to_KernelStrider_sources&gt;
 </pre>
 In this tutorial, we assume KernelStrider will be installed to the default location.
 
