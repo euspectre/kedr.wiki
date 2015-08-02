@@ -17,19 +17,19 @@ Apart from usage within KEDR, this mechanism can also be used for creating custo
 
 
 <ul><li>
-<b>fast development</b> - the implementation of a new payload payload module for call monitoring requires, for example, about 10 lines in the "definition" file for the "header" part (it contains the name of the module, the author and the license, etc.), and about 10 lines per target function (description of the arguments and the return value, etc.) the calls to which are to be traced.<br>
+<b>fast development</b> - the implementation of a new payload payload module for call monitoring requires, for example, about 10 lines in the "definition" file for the "header" part (it contains the name of the module, the author and the license, etc.), and about 10 lines per target function (description of the arguments and the return value, etc.) the calls to which are to be traced.
 </li>
 <li>
-<b>clear and readable definition files</b> - all features of your module are described in one place, the so called <i>definition file</i> rather than scattered over different files or over one long file. Every line in a "definition" file is self-explanatory.<br>
+<b>clear and readable definition files</b> - all features of your module are described in one place, the so called <i>definition file</i> rather than scattered over different files or over one long file. Every line in a "definition" file is self-explanatory.
 </li>
 <li>
-<b>high level of abstraction</b> - when writing a "definition" file, you do not need to care about what file(s) will be generated from it and how exactly any particular feature will be implemented.<br>
+<b>high level of abstraction</b> - when writing a "definition" file, you do not need to care about what file(s) will be generated from it and how exactly any particular feature will be implemented.
 </li>
 <li>
-<b>less error-prone code</b> - if the "definition" file is written correctly, correct code of the module will be generated from it. Most of the lines in that file simply define the names of some entities (variables, types, etc.) that will appear in the generated code. The rare inter-line dependencies as well as code chunk definitions can be easily debugged in the clear and short "definition" file.<br>
+<b>less error-prone code</b> - if the "definition" file is written correctly, correct code of the module will be generated from it. Most of the lines in that file simply define the names of some entities (variables, types, etc.) that will appear in the generated code. The rare inter-line dependencies as well as code chunk definitions can be easily debugged in the clear and short "definition" file.
 </li>
 <li>
-<b>easier maintenance</b> - if the templates are updated to implement some new basic functionality, to fix errors or for any other reason, it is enough to run the "generator" again to update the code of the modules you have created. The enhancements and fixes will thus automatically propagate to all the modules generated using those templates.<br>
+<b>easier maintenance</b> - if the templates are updated to implement some new basic functionality, to fix errors or for any other reason, it is enough to run the "generator" again to update the code of the modules you have created. The enhancements and fixes will thus automatically propagate to all the modules generated using those templates.
 </li>
 </ul>
 
@@ -255,13 +255,13 @@ Typical purposes of a custom payload module of this kind could be as follows:
 
 <ul><li>
 
-support call monitoring for the functions for which it is not supported by KEDR "out-of-the-box";<br>
-<br>
+support call monitoring for the functions for which it is not supported by KEDR "out-of-the-box";
+
 </li>
 <li>
 
-change the set of parameters output to the trace, in case you need something other than the arguments and the return value of the target function to be output.<br>
-<br>
+change the set of parameters output to the trace, in case you need something other than the arguments and the return value of the target function to be output.
+
 </li>
 </ul>
 
@@ -349,8 +349,8 @@ format string which is used for printf-like output of values from target functio
 
 <blockquote><font><b><u>Important</u></b></font>
 
-Output to the trace is currently supported only for the variables of simple types (i.e. no strings, arrays, structures, etc.). Pointers can be output using <code>"%p"</code> or a similar format. This is due to the limitations of <b><code>kedr_gen</code></b>. In the future versions, these limitations may be removed or at least relaxed.<br>
-<br>
+Output to the trace is currently supported only for the variables of simple types (i.e. no strings, arrays, structures, etc.). Pointers can be output using <code>"%p"</code> or a similar format. This is due to the limitations of <b><code>kedr_gen</code></b>. In the future versions, these limitations may be removed or at least relaxed.
+
 </blockquote>
 
 
@@ -591,8 +591,8 @@ Another example of internal happens-before relationship is the one between `kfre
 
 <blockquote><font><b><u>Note</u></b></font>
 
-For the trace records to reflect the fact that function <code>A</code> has happens-before ordering with function <code>B</code>, one should define <code>trace.happensBefore</code> parameter for the function <code>A</code> and <b>should not define it</b> for the function <code>B</code>. <code>trace.happensBefore</code> cannot be used to enforce two different orderings for the calls to a single function such as <code>krealloc</code> (which may be modelled as <code>__kmalloc</code> followed by <code>kfree</code>).<br>
-<br>
+For the trace records to reflect the fact that function <code>A</code> has happens-before ordering with function <code>B</code>, one should define <code>trace.happensBefore</code> parameter for the function <code>A</code> and <b>should not define it</b> for the function <code>B</code>. <code>trace.happensBefore</code> cannot be used to enforce two different orderings for the calls to a single function such as <code>krealloc</code> (which may be modelled as <code>__kmalloc</code> followed by <code>kfree</code>).
+
 </blockquote>
 
 ## Writing Custom Payloads for Fault Simulation
@@ -607,19 +607,19 @@ Typical purposes of a custom payload module of this kind could be as follows:
 
 <ul><li>
 
-support fault simulation for the functions for which it is not supported by KEDR "out-of-the-box";<br>
-<br>
+support fault simulation for the functions for which it is not supported by KEDR "out-of-the-box";
+
 </li>
 <li>
 
-provide a different set of variables to be passed to fault simulation indicator (see below) - this can be necessary if you would like to implement <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#writing-custom-scenarios-for-fault-simulation'>custom fault simulation scenarios</a>.<br>
-<br>
+provide a different set of variables to be passed to fault simulation indicator (see below) - this can be necessary if you would like to implement <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#writing-custom-scenarios-for-fault-simulation'>custom fault simulation scenarios</a>.
+
 </li>
 </ul>
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that the infrastructure provided by KEDR for fault simulation (<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-point'>points</a>, <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-indicator'>indicators</a> and the respective control facilities) could be used for other purposes as well. In general, it allows to alter the behaviour of a call made by the target module if the indicator returns nonzero, or allow the target function to do its work normally if the indicator returns 0. The "altered behaviour" is controlled by the user, see the description of <code>fpoint.fault_code</code> parameter below. So, instead of fault simulation, you could implement, say, timeout/sleep injection (i.e., delaying the return from the replacement function which might help with concurrency analysis, etc.) or whatever else you want.<br>
-<br>
+Note that the infrastructure provided by KEDR for fault simulation (<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-point'>points</a>, <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#fault-simulation-indicator'>indicators</a> and the respective control facilities) could be used for other purposes as well. In general, it allows to alter the behaviour of a call made by the target module if the indicator returns nonzero, or allow the target function to do its work normally if the indicator returns 0. The "altered behaviour" is controlled by the user, see the description of <code>fpoint.fault_code</code> parameter below. So, instead of fault simulation, you could implement, say, timeout/sleep injection (i.e., delaying the return from the replacement function which might help with concurrency analysis, etc.) or whatever else you want.
+
 </blockquote>
 
 
@@ -1117,22 +1117,22 @@ In general, a custom analysis system based on KEDR can be created in the followi
 
 
 <ol><li>
-Determine which information about the actions of the target module should be processed by your analysis system. Decide whether it is enough to process (and may be alter to some extent) the function calls to collect this information. If so, KEDR could be of help here.<br>
+Determine which information about the actions of the target module should be processed by your analysis system. Decide whether it is enough to process (and may be alter to some extent) the function calls to collect this information. If so, KEDR could be of help here.
 </li>
 <li>
-Determine the calls to which functions your system needs to intercept to collect the necessary data or alter the behaviour of the target module in a required way. Note that it is only ordinary functions that count here rather than macros or inlines.<br>
+Determine the calls to which functions your system needs to intercept to collect the necessary data or alter the behaviour of the target module in a required way. Note that it is only ordinary functions that count here rather than macros or inlines.
 </li>
 <li>
-Prepare a data file describing the signatures of the target functions of interest. This file is needed for KEDR to generate <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#trampoline'>trampoline</a> functions. A <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#a-stub-of-the-data-file-describing-the-targets'>skeleton of such data file</a> described in this manual and the examples we provide with KEDR can be helpful here.<br>
+Prepare a data file describing the signatures of the target functions of interest. This file is needed for KEDR to generate <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#trampoline'>trampoline</a> functions. A <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#a-stub-of-the-data-file-describing-the-targets'>skeleton of such data file</a> described in this manual and the examples we provide with KEDR can be helpful here.
 </li>
 <li>
-Generate the auxiliary source file containing the trampolines from the data file written at the previous step. This can be done using KEDR code generator as described in <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#generating-the-source-code-of-the-trampolines'>"Generating the Source Code of the Trampolines"</a>.<br>
+Generate the auxiliary source file containing the trampolines from the data file written at the previous step. This can be done using KEDR code generator as described in <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#generating-the-source-code-of-the-trampolines'>"Generating the Source Code of the Trampolines"</a>.
 </li>
 <li>
-Prepare the source code of the payload module for KEDR that will process the intercepted functions. The examples we provide with KEDR as well as the <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#a-stub-of-a-payload-module'>skeleton of a payload module</a> described in this manual can be used as a starting point here.<br>
+Prepare the source code of the payload module for KEDR that will process the intercepted functions. The examples we provide with KEDR as well as the <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#a-stub-of-a-payload-module'>skeleton of a payload module</a> described in this manual can be used as a starting point here.
 </li>
 <li>
-Build the payload module from the source files created at the previous steps. This is done in almost the same way as for any other kernel module.<br>
+Build the payload module from the source files created at the previous steps. This is done in almost the same way as for any other kernel module.
 </li>
 </ol>
 
@@ -1141,10 +1141,10 @@ Once the above steps are completed, KEDR utilities can be used to load your payl
 
 <blockquote><font><b><u>Note</u></b></font>
 
-The source code of the analysis system developed in this example is available in<br>
-<br>
-<code>&lt;kedr_install_dir&gt;/share/kedr/examples/counters/</code>.<br>
-<br>
+The source code of the analysis system developed in this example is available in
+
+<code>&lt;kedr_install_dir&gt;/share/kedr/examples/counters/</code>.
+
 </blockquote>
 
 ### Choosing the Counters and the Functions to Process
@@ -1154,19 +1154,19 @@ Suppose the following counters are going to be supported by our analysis system:
 
 
 <ul><li>
-total number of memory allocation attempts;<br>
+total number of memory allocation attempts;
 </li>
 <li>
-number of memory allocation attempts that have failed;<br>
+number of memory allocation attempts that have failed;
 </li>
 <li>
-size of the largest memory block requested to be allocated;<br>
+size of the largest memory block requested to be allocated;
 </li>
 <li>
-total number of mutex lock operations;<br>
+total number of mutex lock operations;
 </li>
 <li>
-mutex balance, i.e. the difference between the total numbers of lock and unlock operations.<br>
+mutex balance, i.e. the difference between the total numbers of lock and unlock operations.
 </li>
 </ul>
 
@@ -1197,8 +1197,8 @@ There is a number of memory allocation functions available for kernel modules. A
 </ul>
 <blockquote><font><b><u>Note</u></b></font>
 
-It should not be very hard to extend this example to support other functions that allocate memory like <code>vmalloc()</code>, <code>kstrdup()</code>, etc.<br>
-<br>
+It should not be very hard to extend this example to support other functions that allocate memory like <code>vmalloc()</code>, <code>kstrdup()</code>, etc.
+
 </blockquote>
 
 
@@ -1223,8 +1223,8 @@ To collect data necessary to provide the remaining two counters, our system need
 </ul>
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that the functions may be different for different variants and versions of the Linux kernel. There is no stable binary interface in the Linux kernel anyway. Please choose memory allocation operations and mutex-related functions appropriate for your kernel.<br>
-<br>
+Note that the functions may be different for different variants and versions of the Linux kernel. There is no stable binary interface in the Linux kernel anyway. Please choose memory allocation operations and mutex-related functions appropriate for your kernel.
+
 </blockquote>
 
 ### Describing the Targets
@@ -1438,6 +1438,6 @@ Maximum size of a memory chunk requested: 48
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that if you unload the target module and then load it again while the analysis system (KEDR core modules and <code>kedr_counters.ko</code> payload module) is loaded, the counters will not be reset. If you need them to reset in such situations, you can implement it yourself using target load/unload callbacks (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct-kedr-payload'>"struct kedr_payload"</a>).<br>
-<br>
+Note that if you unload the target module and then load it again while the analysis system (KEDR core modules and <code>kedr_counters.ko</code> payload module) is loaded, the counters will not be reset. If you need them to reset in such situations, you can implement it yourself using target load/unload callbacks (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#struct-kedr-payload'>"struct kedr_payload"</a>).
+
 </blockquote>

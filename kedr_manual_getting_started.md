@@ -6,18 +6,18 @@
 This section shows how to install KEDR framework and how to use it to analyze a simple kernel module.
 
 
-<blockquote><b><u>WARNING</u></b><br>
+<blockquote><b><u>WARNING</u></b>
 
 KEDR framework can do much harm if it gets out of control. USE IT ONLY IF YOU
 KNOW WHAT YOU ARE DOING. There is no warranty. If you use KEDR, you do so at
-your own risk.<br>
+your own risk.
 
 
 Main components of KEDR framework operate in the kernel space. The system
 instruments the modules under analysis and allows custom kernel modules to
 alter the behaviour of these modules. This creates both a security hole
 and a potential for system instability, especially if the kernel modules under
-analysis are faulty.<br>
+analysis are faulty.
 
 
 It is not recommended to use KEDR on the machines holding important data or
@@ -37,32 +37,32 @@ The source code of the framework can be downloaded from the [project site](https
 
 <ul>
 
-To be able to build KEDR, you need the following:<br>
-<br>
+To be able to build KEDR, you need the following:
+
 <li>
 
-Your Linux system should have kernel version 2.6.32 or newer. <b><code>uname -r</code></b> command should tell you what kernel version you are currently using. x86 and x86-64 architectures are currently supported.<br>
-<br>
+Your Linux system should have kernel version 2.6.32 or newer. <b><code>uname -r</code></b> command should tell you what kernel version you are currently using. x86 and x86-64 architectures are currently supported.
+
 </li>
 <li>
 
-CMake build system (<a href='http://cmake.org/'>http://cmake.org/</a>) version 2.6 or newer (version 2.8 or newer is preferable)<br>
-<br>
+CMake build system (<a href='http://cmake.org/'>http://cmake.org/</a>) version 2.6 or newer (version 2.8 or newer is preferable)
+
 </li>
 <li>
 
-GNU C and C++ compilers version 4.0 or newer<br>
-<br>
+GNU C and C++ compilers version 4.0 or newer
+
 </li>
 <li>
 
-GNU Make<br>
-<br>
+GNU Make
+
 </li>
 <li>
 
-Other tools and packages necessary to build kernel modules: on some systems it can be <code>kernel-*-devel</code>, <code>kernel-*-source</code>, <code>kernel-*-syms</code>, <code>linux-headers-*</code> or other packages. On some systems you may also need to install <code>DKMS</code> package or something like that.<br>
-<br>
+Other tools and packages necessary to build kernel modules: on some systems it can be <code>kernel-*-devel</code>, <code>kernel-*-source</code>, <code>kernel-*-syms</code>, <code>linux-headers-*</code> or other packages. On some systems you may also need to install <code>DKMS</code> package or something like that.
+
 </li>
 </ul>
 
@@ -116,7 +116,7 @@ To remove the files installed with <b><code>make install</code></b>, you can use
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Currently, <b><code>make uninstall</code></b> does not remove directories, only files.<br>
+Currently, <b><code>make uninstall</code></b> does not remove directories, only files.
 </blockquote>
 
 
@@ -564,8 +564,8 @@ From this moment, all tracing information will be output to that terminal. Leave
 
 <blockquote><font><b><u>Note</u></b></font>
 
-If you would like to save the trace to a file instead of sending it to the terminal, add <code>-f _path_to_file_</code> option when you launch <b><code>kedr_capture_trace</code></b>.<br>
-<br>
+If you would like to save the trace to a file instead of sending it to the terminal, add <code>-f _path_to_file_</code> option when you launch <b><code>kedr_capture_trace</code></b>.
+
 </blockquote>
 
 
@@ -615,7 +615,7 @@ The next (4th line in the listing above) line contains information about the fir
 
 <blockquote><font><b><u>Note</u></b></font>
 
-<code>([&lt;ffffffffa00e70b9&gt;] init+0xb9)</code> specifies the memory address of that call to <code>__kmalloc</code> (0xffffffffa00e70b9). To be exact, it is the address of the next instruction after that call. <code>init+0xb9</code> indicates that the call instruction is located in "init" area of the module (in a function marked with <code>__init</code> in the source code) right before the offset <code>0xb9</code>. If the target module has debug information, this allows to determine the place in the source code of the module where the call is made. This may significantly simplify the analysis of the trace. The detailed explanation of how to analyze the trace and find the fragments of the source code corresponding to the trace records is given in <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#analyzing-the-call-location-information'>"Analyzing the Call Location Information"</a>.<br>
+<code>([&lt;ffffffffa00e70b9&gt;] init+0xb9)</code> specifies the memory address of that call to <code>__kmalloc</code> (0xffffffffa00e70b9). To be exact, it is the address of the next instruction after that call. <code>init+0xb9</code> indicates that the call instruction is located in "init" area of the module (in a function marked with <code>__init</code> in the source code) right before the offset <code>0xb9</code>. If the target module has debug information, this allows to determine the place in the source code of the module where the call is made. This may significantly simplify the analysis of the trace. The detailed explanation of how to analyze the trace and find the fragments of the source code corresponding to the trace records is given in <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#analyzing-the-call-location-information'>"Analyzing the Call Location Information"</a>.
 </blockquote>
 
 

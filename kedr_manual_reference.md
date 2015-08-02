@@ -10,11 +10,11 @@ This section describes the interface that the KEDR core provides for the [payloa
 
 <blockquote><font><b><u>Important</u></b></font>
 
-When interacting with the KEDR core, the payload modules should rely only on<br>
-the API described here. Other types, functions, macros, constants, etc.,<br>
-that can be found in the headers and the source files of KEDR system are for<br>
-internal use only and subject to change.<br>
-<br>
+When interacting with the KEDR core, the payload modules should rely only on
+the API described here. Other types, functions, macros, constants, etc.,
+that can be found in the headers and the source files of KEDR system are for
+internal use only and subject to change.
+
 </blockquote>
 
 ### Header File
@@ -264,8 +264,8 @@ ignored.
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that if the target module fails to initialize itself (and its init function returns an error as a result) and <code>target_unload_callback</code> is not NULL, this callback will be called nevertheless.<br>
-<br>
+Note that if the target module fails to initialize itself (and its init function returns an error as a result) and <code>target_unload_callback</code> is not NULL, this callback will be called nevertheless.
+
 </blockquote>
 
 
@@ -796,8 +796,8 @@ Here is a full list of the payload modules that currently may be used for call m
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that <code>*call_rcu*</code> functions are currently processed only if the system provides <code>kfree_rcu</code>. This is because it can be necessary to track this way to free the target module's data too.<br>
-<br>
+Note that <code>*call_rcu*</code> functions are currently processed only if the system provides <code>kfree_rcu</code>. This is because it can be necessary to track this way to free the target module's data too.
+
 </blockquote>
 
 ## Standard Fault Simulation Payloads
@@ -819,7 +819,7 @@ Unless the opposite is stated explicitly, the name of the fault simulation point
 <ul><li><b>kedr_fsim_capable.ko</b>
 <ul><li><code>capable</code></li>
 </ul>
-Fault simulation point for this function provides <code>cap</code> parameter of type <code>int</code> for a fault simulation scenario.<br>
+Fault simulation point for this function provides <code>cap</code> parameter of type <code>int</code> for a fault simulation scenario.
 </li>
 <li><b>kedr_fsim_uaccess.ko</b>
 <ul><li><code>copy_to_user</code>/<code>_copy_to_user</code>; no matter which of these functions is exported by the kernel, the name of the fault simulation point is <code>copy_to_user</code></li>
@@ -827,7 +827,7 @@ Fault simulation point for this function provides <code>cap</code> parameter of 
 <li><code>strndup_user</code></li>
 <li><code>memdup_user</code></li>
 </ul>
-Fault simulation points for these functions do not provide additional parameters for a fault simulation scenario.<br>
+Fault simulation points for these functions do not provide additional parameters for a fault simulation scenario.
 </li>
 <li><b>kedr_fsim_cmm.ko</b>
 <ul><li><code>__kmalloc</code></li>
@@ -848,7 +848,7 @@ Fault simulation points for these functions do not provide additional parameters
 <li><code>[alloc_pages_exact_nid]</code></li>
 <li><code>[kmalloc_order_trace]</code></li>
 </ul>
-All these functions use a shared fault simulation point named <code>kmalloc</code> that provides the following parameters for a fault simulation scenario: <code>size</code> (of type <code>size_t</code>) and <code>flags</code> (of type <code>gfp_t</code>).<br>
+All these functions use a shared fault simulation point named <code>kmalloc</code> that provides the following parameters for a fault simulation scenario: <code>size</code> (of type <code>size_t</code>) and <code>flags</code> (of type <code>gfp_t</code>).
 </li>
 <li><b>kedr_fsim_mem_util.ko</b>
 <ul><li><code>kstrdup</code></li>
@@ -859,7 +859,7 @@ All these functions use a shared fault simulation point named <code>kmalloc</cod
 <li><code>[posix_acl_from_mode]</code></li>
 <li><code>[match_strdup]</code></li>
 </ul>
-Fault simulation points for these functions do not provide additional parameters for a fault simulation scenario except for <code>posix_acl_*</code> functions similar to <code>__kmalloc</code> in this respect.<br>
+Fault simulation points for these functions do not provide additional parameters for a fault simulation scenario except for <code>posix_acl_*</code> functions similar to <code>__kmalloc</code> in this respect.
 </li>
 <li><b>kedr_fsim_vmm.ko</b>
 <ul><li><code>vmalloc</code></li>
@@ -871,7 +871,7 @@ Fault simulation points for these functions do not provide additional parameters
 <li><code>[vzalloc]</code></li>
 <li><code>[vzalloc_node]</code></li>
 </ul>
-All these functions use a shared fault simulation point named <code>vmalloc</code> that provides no additional parameters for a fault simulation scenario.<br>
+All these functions use a shared fault simulation point named <code>vmalloc</code> that provides no additional parameters for a fault simulation scenario.
 </li>
 </ul>
 ## Standard Fault Simulation Scenarios
@@ -892,10 +892,10 @@ A scenario named "kmalloc" is intended to be used for the functions that allocat
 This scenario derives its functionality from "common" scenario described above and has also the following features:
 
 <ul><li>
-variables <code>size</code> and <code>flags</code> can be used in the expression; they refer to the corresponding parameters of the scenario.<br>
+variables <code>size</code> and <code>flags</code> can be used in the expression; they refer to the corresponding parameters of the scenario.
 <blockquote></li>
 <li>
-several constants corresponding to the allocation flags can be used in the expression: <code>GFP_NOWAIT</code>, <code>GFP_KERNEL</code>, <code>GFP_USER</code>, <code>GFP_ATOMIC</code>. The values of this constants are the same as the values of the corresponding macros in the kernel code.<br>
+several constants corresponding to the allocation flags can be used in the expression: <code>GFP_NOWAIT</code>, <code>GFP_KERNEL</code>, <code>GFP_USER</code>, <code>GFP_ATOMIC</code>. The values of this constants are the same as the values of the corresponding macros in the kernel code.
 </li>
 </ul></blockquote>
 
@@ -914,10 +914,10 @@ A scenario named "capable" is intended to be used for `capable()` function. It a
 This scenario derives functionality from "common" scenario described above and has also the following features:
 
 <ul><li>
-variable <code>cap</code> can be used in the expression; it refers to the corresponding parameter of the scenario.<br>
+variable <code>cap</code> can be used in the expression; it refers to the corresponding parameter of the scenario.
 <blockquote></li>
 <li>
-several constants defining the particilar capabilities such as <code>CAP_SYS_ADMIN</code> can be used in the expression. The values of these constants are the same as the values of the corresponding macros in the kernel code.<br>
+several constants defining the particilar capabilities such as <code>CAP_SYS_ADMIN</code> can be used in the expression. The values of these constants are the same as the values of the corresponding macros in the kernel code.
 </li>
 </ul></blockquote>
 
@@ -934,8 +934,8 @@ This section describes the interface provided for creating and using [fault simu
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Although this API is used by KEDR in the payload modules for fault simulation, the API can be used without KEDR core and payloads.<br>
-<br>
+Although this API is used by KEDR in the payload modules for fault simulation, the API can be used without KEDR core and payloads.
+
 </blockquote>
 
 ### Kernel module providing API

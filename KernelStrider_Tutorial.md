@@ -64,8 +64,8 @@ Here we assume the source code is in "/home/user/temp/data-race-test".
 
 To be able to analyze Linux kernel modules, we need to build the "offline" variant of ThreadSanitizer.
 <pre>
-$ cd /home/user/temp/data-race-test/tsan<br>
-$ make VALGRIND_ROOT= GTEST_ROOT= PIN_ROOT= OFFLINE=1 l64d<br>
+$ cd /home/user/temp/data-race-test/tsan
+$ make VALGRIND_ROOT= GTEST_ROOT= PIN_ROOT= OFFLINE=1 l64d
 </pre>
 "l64d" make target used above is for 64-bit Linux systems, For 32-bit systems, specify "l32d" instead.
 
@@ -73,8 +73,8 @@ ThreadSanitizer executable should now be in /home/user/temp/data-race-test/tsan/
 
 It is convenient to make a symlink to that executable somewhere in $PATH. For example, (assuming /usr/local/bin/ is in $PATH):
 <pre>
-# ln -s /home/user/temp/data-race-test/tsan/bin/amd64-linux-debug-ts_offline \<br>
-/usr/local/bin/ts_offline<br>
+# ln -s /home/user/temp/data-race-test/tsan/bin/amd64-linux-debug-ts_offline \
+/usr/local/bin/ts_offline
 </pre>
 
 # Building and Installing KernelStrider
@@ -88,28 +88,28 @@ KernelStrider only supports out-of-source builds, that is, it cannot be built in
 
 Here we assume the top working directory is /home/user/temp. Create a build directory and configure KernelStrider:
 <pre>
-$ mkdir build<br>
-$ cd build<br>
-$ cmake <path_to_KernelStrider_sources><br>
+$ mkdir build
+$ cd build
+$ cmake <path_to_KernelStrider_sources>
 </pre>
 By default, KernelStrider is configured to be installed to /usr/local tree. If you would like to install it to another location, say, /home/user/apps, run CMake as follows instead:
 <pre>
-$ cmake -DCMAKE_INSTALL_PREFIX=/home/user/apps \<br>
-<path_to_KernelStrider_sources><br>
+$ cmake -DCMAKE_INSTALL_PREFIX=/home/user/apps \
+<path_to_KernelStrider_sources>
 </pre>
 In this tutorial, we assume KernelStrider will be installed to the default location.
 
 Now build KernelStrider:
 <pre>
-$ make<br>
+$ make
 </pre>
 If you like, you can build and run KernelStrider's self-tests before installing (root privileges are needed):
 <pre>
-# make check<br>
+# make check
 </pre>
 Install KernelStrider. If you are installing it to the default location, root privileges may be needed.
 <pre>
-# make install<br>
+# make install
 </pre>
 Now KernelStrider should be installed and ready to use.
 
@@ -119,9 +119,9 @@ In this tutorial, a sample kernel module, "buggy01", provided with KernelStrider
 
 The source code of the module was installed to /usr/local/share/kedr/examples/buggy01 when KernelStrider was installed. Now you can copy it and build the module:
 <pre>
-$ cp -r /usr/local/share/kedr/examples/buggy01 /home/user/temp<br>
-$ cd /home/user/temp/buggy01<br>
-$ make<br>
+$ cp -r /usr/local/share/kedr/examples/buggy01 /home/user/temp
+$ cd /home/user/temp/buggy01
+$ make
 </pre>
 buggy01.ko will be built.
 
@@ -133,9 +133,9 @@ The source code of the application is installed to /usr/local/share/kedr/example
 
 You can copy the source code and build the application as follows:
 <pre>
-$ cp -r /usr/local/share/kedr/examples/test_buggy01 /home/user/temp<br>
-$ cd /home/user/temp/test_buggy01<br>
-$ gcc -Wall -o test_buggy01 test_buggy01.c<br>
+$ cp -r /usr/local/share/kedr/examples/test_buggy01 /home/user/temp
+$ cd /home/user/temp/test_buggy01
+$ gcc -Wall -o test_buggy01 test_buggy01.c
 </pre>
 
 # Analyzing the Target Module
@@ -145,7 +145,7 @@ Note that the operations with the kernel-space parts of KernelStrider require ro
 ## 1. The Kernel-mode Components
 First, load the kernel-mode components of KernelStrider:
 <pre>
-# /usr/local/bin/kedr.py start --tools=KernelStrider --targets=buggy01<br>
+# /usr/local/bin/kedr.py start --tools=KernelStrider --targets=buggy01
 </pre>
 
 Actually, "--targets" accepts a comma-separated list of kernel modules to be analyzed.
@@ -153,7 +153,7 @@ Actually, "--targets" accepts a comma-separated list of kernel modules to be ana
 ## 2. Debugfs
 In this tutorial, we assume that debugfs is mounted to /sys/kernel/debug. If it is not, you can mount it:
 <pre>
-# mount -t debugfs none /sys/kernel/debug<br>
+# mount -t debugfs none /sys/kernel/debug
 </pre>
 
 ## 3. Collecting Data
@@ -173,14 +173,14 @@ Both approaches can be used at the same time.
 #### 3.2
 Load the user-space part of the system and specify the path to the file where the collected data should be saved (requires root privileges):
 <pre>
-# /usr/local/bin/kedr_st_recorder trace.dat &<br>
+# /usr/local/bin/kedr_st_recorder trace.dat &
 </pre>
 If "trace.dat" file already exists, it will be cleared automatically.
 
 #### 3.3
 Now it is time to load the target module.
 <pre>
-# insmod /home/user/temp/buggy01/buggy01.ko<br>
+# insmod /home/user/temp/buggy01/buggy01.ko
 </pre>
 
 #### 3.4
@@ -188,7 +188,7 @@ To be able to analyze the target's code, you need to make that code execute some
 
 The target module used in this tutorial maintains a read-only file in debugfs. You can use a simple application ("test\_buggy01") provided with KernelStrider to read that file from two processes. Alternatively, you may just 'cat' that file a couple of times.
 <pre>
-# /home/user/temp/test_buggy01/test_buggy01<br>
+# /home/user/temp/test_buggy01/test_buggy01
 </pre>
 When you are done with the target module, unload it:
 <pre>
@@ -216,8 +216,8 @@ When you have collected all the traces you wanted to, the kernel-mode components
 #### 3.8
 To analyze the collected data, "tsan\_process\_trace" tool can be used. It automatically converts the trace to the format ThreadSanitizer understands, feeds the trace to the latter and outputs the report. The tool looks for ThreadSanitizer (ts\_offline, etc.) in $PATH by default.
 <pre>
-$ /usr/local/bin/tsan_process_trace /home/user/temp/buggy01/buggy01.ko \<br>
-< trace.dat > tsan_report.txt<br>
+$ /usr/local/bin/tsan_process_trace /home/user/temp/buggy01/buggy01.ko \
+< trace.dat > tsan_report.txt
 </pre>
 
 tsan\_report.txt will now contain the report of ThreadSanitizer. It is described in the section 4 how to interpret it.
@@ -226,7 +226,7 @@ The tool uses the binary file of the target module to determine the addresses of
 
 To get more information about the abilities of tsan\_process\_trace tool, execute
 <pre>
-$ /usr/local/bin/tsan_process_trace --help<br>
+$ /usr/local/bin/tsan_process_trace --help
 </pre>
 
 ## 4. Analyzing the Trace
@@ -251,17 +251,17 @@ We will describe below how to use dynamic annotations in the code of the target 
 ### 4.2
 Let us look at the report (tsan\_report.txt). Here is one of the warnings you are likely to encounter there:
 <pre>
-WARNING: Possible data race during read of size 4 at 0xffff88004b3dbda8:<br>
-T2 (L{}):<br>
-#0  sample_open (module.c:43):<br>
-Concurrent write(s) happened at (OR AFTER) these points:<br>
-T1 (L{}):<br>
-#0  sample_init_module (module.c:122):<br>
-Location 0xffff88004b3dbda8 is 8 bytes inside a block<br>
-starting at 0xffff88004b3dbda0 of size 16 allocated by T1 from heap:<br>
-#0  kmalloc (slab_def.h:161)<br>
-#0  kzalloc (slab.h:340)<br>
-#1  sample_init_module (module.c:122)<br>
+WARNING: Possible data race during read of size 4 at 0xffff88004b3dbda8:
+T2 (L{}):
+#0  sample_open (module.c:43):
+Concurrent write(s) happened at (OR AFTER) these points:
+T1 (L{}):
+#0  sample_init_module (module.c:122):
+Location 0xffff88004b3dbda8 is 8 bytes inside a block
+starting at 0xffff88004b3dbda0 of size 16 allocated by T1 from heap:
+#0  kmalloc (slab_def.h:161)
+#0  kzalloc (slab.h:340)
+#1  sample_init_module (module.c:122)
 </pre>
 
 Note that the same index of the stack items (#0 for kmalloc and kzalloc above) is used for the "calls" ("substitutions") of inline functions.

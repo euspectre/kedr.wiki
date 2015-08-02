@@ -26,34 +26,34 @@
 
 
 
-<i>conf_string</i> string provides configuration parameters that KEDR will use when loading and unloading.<br>
-<br>
+<i>conf_string</i> string provides configuration parameters that KEDR will use when loading and unloading.
+
 </li>
 <li><b>-f <i>conf_file</i></b>
 
 
 
-<i>conf_file</i> file provides configuration parameters that KEDR will use when loading and unloading. For the files in the default configuration directory (<code>/etc/kedr/</code>, <code>/etc/opt/kedr/</code> or <code>&lt;install_prefix&gt;/etc/kedr/</code> depending on where KEDR is installed), the directory part of the path may be omitted. In the current version, the default configuration directory contains the following files:<br>
-<br>
+<i>conf_file</i> file provides configuration parameters that KEDR will use when loading and unloading. For the files in the default configuration directory (<code>/etc/kedr/</code>, <code>/etc/opt/kedr/</code> or <code>&lt;install_prefix&gt;/etc/kedr/</code> depending on where KEDR is installed), the directory part of the path may be omitted. In the current version, the default configuration directory contains the following files:
+
 <ul><li><b><code>callm.conf</code></b>
 
 
-Configuration profile for call monitoring (call tracing).<br>
+Configuration profile for call monitoring (call tracing).
 </li>
 <li><b><code>fsim.conf</code></b>
 
 
-Configuration profile for fault simulation.<br>
+Configuration profile for fault simulation.
 </li>
 <li><b><code>leak_check.conf</code></b>
 
 
-Configuration profile for memory leak detection.<br>
+Configuration profile for memory leak detection.
 </li>
 <li><b><code>default.conf</code></b>
 
 
-Default configuration profile (same as the profile for memory leak detection <code>leak_check.conf</code>).<br>
+Default configuration profile (same as the profile for memory leak detection <code>leak_check.conf</code>).
 </li>
 </ul>
 
@@ -161,8 +161,8 @@ The configuration file is treated as an ordered list of lines each of which has 
 <blockquote></li>
 <li></blockquote>
 
-<code>module</code> | <code>payload</code> <i>module-name</i> | <i>module-filename</i> [<i>parameters...</i>]<br>
-<br>
+<code>module</code> | <code>payload</code> <i>module-name</i> | <i>module-filename</i> [<i>parameters...</i>]
+
 <blockquote></li>
 </ul></blockquote>
 
@@ -280,46 +280,46 @@ Each trace record can be written to the specified file(s) ('-f' option) and/or p
 
 
 
-Specify the directory the debugfs filesystem is currently mounted to. This filesystem contains the trace file from which the trace will be captured. If this argument is not supplied, it is assumed that the mount point of debugfs filesystem is <code>/sys/kernel/debug</code>.<br>
-<br>
+Specify the directory the debugfs filesystem is currently mounted to. This filesystem contains the trace file from which the trace will be captured. If this argument is not supplied, it is assumed that the mount point of debugfs filesystem is <code>/sys/kernel/debug</code>.
+
 </li>
 <li><b>-f, --file <i>file</i></b>
 
 
 
-Store every trace record in the given file. If the file doesn't exist, <b><code>kedr_capture_trace</code></b> creates it at the beginning, otherwise appends new data to the file. When <i>file</i> is -, trace records will be output to STDOUT.<br>
-<br>
+Store every trace record in the given file. If the file doesn't exist, <b><code>kedr_capture_trace</code></b> creates it at the beginning, otherwise appends new data to the file. When <i>file</i> is -, trace records will be output to STDOUT.
+
 </li>
 <li><b>-p, --program <i>application</i></b>
 
 
 
-On start, <b><code>kedr_capture_trace</code></b> launches <i>application</i>. Then it pipes every trace record to the standard input of this application. When capturing is to be stopped, <b><code>kedr_capture_trace</code></b> closes its side of pipe and waits until the application terminates.<br>
-<br>
+On start, <b><code>kedr_capture_trace</code></b> launches <i>application</i>. Then it pipes every trace record to the standard input of this application. When capturing is to be stopped, <b><code>kedr_capture_trace</code></b> closes its side of pipe and waits until the application terminates.
+
 </li>
 <li><b>-s, --session</b>
 
 
 
-Read only those records from the trace that were collected since the target module had been loaded and until the target module had been unloaded (<i>target session</i>). Capturing stops after the last record from the target session has been processed.<br>
-<br>
+Read only those records from the trace that were collected since the target module had been loaded and until the target module had been unloaded (<i>target session</i>). Capturing stops after the last record from the target session has been processed.
+
 </li>
 <li><b>-b, --blocking</b>
 
 
 
-When there are no messages in the trace, wait for the new messages to appear instead of quitting.<br>
-<br>
-<br>
-<br>
-The first SIGINT signal sent to <b><code>kedr_capture_trace</code></b> process (e.g., <code>Ctrl+C</code>), turns off the effect of this flag. That is, <b><code>kedr_capture_trace</code></b> will quit when it has read all messages present in the trace at that moment and will wait no longer.<br>
-<br>
+When there are no messages in the trace, wait for the new messages to appear instead of quitting.
+
+
+
+The first SIGINT signal sent to <b><code>kedr_capture_trace</code></b> process (e.g., <code>Ctrl+C</code>), turns off the effect of this flag. That is, <b><code>kedr_capture_trace</code></b> will quit when it has read all messages present in the trace at that moment and will wait no longer.
+
 </li>
 </ul>
 <blockquote><font><b><u>Note</u></b></font>
 
-'-s' option should not be used if some trace records from the current target session have already been processed (and, consequently, removed from the trace).<br>
-<br>
+'-s' option should not be used if some trace records from the current target session have already been processed (and, consequently, removed from the trace).
+
 </blockquote>
 
 ### Examples
@@ -408,10 +408,10 @@ Each data collection and analysis tool based on KEDR has at least the following 
 
 
 <ul><li>
-<b>KEDR core</b> - the core components provided by the framework, their main responsibility it to instrument the target module when it is loaded. The core also provides utilities to simplify commonly used operations, for example, output of the collected data, etc.<br>
+<b>KEDR core</b> - the core components provided by the framework, their main responsibility it to instrument the target module when it is loaded. The core also provides utilities to simplify commonly used operations, for example, output of the collected data, etc.
 </li>
 <li>
-One or more <b>tool plugins</b> ("payload modules") that actually collect and, if necessary, analyze the data about the target module.<br>
+One or more <b>tool plugins</b> ("payload modules") that actually collect and, if necessary, analyze the data about the target module.
 </li>
 </ul>
 
@@ -451,32 +451,32 @@ Payload modules can do various things:
 
 <ul><li>
 
-Check various requirements for the operation of the module<br>
-(<i>"Base Checker"</i> on the figure): whether it<br>
-creates memory leaks, etc.<br>
-<br>
+Check various requirements for the operation of the module
+(<i>"Base Checker"</i> on the figure): whether it
+creates memory leaks, etc.
+
 </li>
 <li>
 
-Simulate the situations when the kernel seems to fail to satisfy some of<br>
-the requests made by the target module<br>
-(<i>"Fault Similator"</i> on the<br>
-figure). That is, simulate low memory conditions, etc.<br>
-<br>
+Simulate the situations when the kernel seems to fail to satisfy some of
+the requests made by the target module
+(<i>"Fault Similator"</i> on the
+figure). That is, simulate low memory conditions, etc.
+
 </li>
 <li>
 
-Collect data about which function was called when, with what arguments, and<br>
+Collect data about which function was called when, with what arguments, and
 what it returned (<i>"Call Monitor"</i>
-on the figure). The data are output to a trace<br>
-(via <i>"Data Collector"</i> facilities)<br>
-and can then be analyzed by user-space applications.<br>
-<br>
+on the figure). The data are output to a trace
+(via <i>"Data Collector"</i> facilities)
+and can then be analyzed by user-space applications.
+
 </li>
 <li>
 
-...And much more (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#implementing-custom-types-of-analysis'>"Implementing Custom Types of Analysis"</a>).<br>
-<br>
+...And much more (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#implementing-custom-types-of-analysis'>"Implementing Custom Types of Analysis"</a>).
+
 </li>
 </ul>
 
@@ -498,8 +498,8 @@ on the figure) - either manually or via a user-space application.
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that the term "API" is used here in a rather broad sense. Currently, it is not a set of functions or classes provided for the applications written in some programming language. It rather consists of all the means that KEDR provides for the user-space applications to start the analysis process, to control it and to retrieve the results. These means include the parameters of the kernel modules from KEDR, the special files that allow to configure fault simulation scenarios, etc. All these facilities are described in the respective sections of this manual.<br>
-<br>
+Note that the term "API" is used here in a rather broad sense. Currently, it is not a set of functions or classes provided for the applications written in some programming language. It rather consists of all the means that KEDR provides for the user-space applications to start the analysis process, to control it and to retrieve the results. These means include the parameters of the kernel modules from KEDR, the special files that allow to configure fault simulation scenarios, etc. All these facilities are described in the respective sections of this manual.
+
 </blockquote>
 
 
@@ -510,16 +510,16 @@ component of KEDR is loaded in proper order and with proper parameters. It does 
 
 <ol><li>
 
-Loads the <code>KEDR core</code> responsible to keep track of payload modules and to provide API to them. The name of the target module passed to <code>KEDR core</code> a parameter ("target_name").<br>
-<br>
+Loads the <code>KEDR core</code> responsible to keep track of payload modules and to provide API to them. The name of the target module passed to <code>KEDR core</code> a parameter ("target_name").
+
 </li>
 <li>
 
-Loads the payload modules listed in the configuration file. Each payload<br>
-module should register itself with the KEDR core by calling <code>kedr_payload_register</code> (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#api-for-payload-modules'>"API for Payload Modules"</a>), this is usually done in its init function. From<br>
-this moment, KEDR begins watching for the specified target module<br>
-to load (see also <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_getting_started#getting-started'>"Getting Started"</a>).<br>
-<br>
+Loads the payload modules listed in the configuration file. Each payload
+module should register itself with the KEDR core by calling <code>kedr_payload_register</code> (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_reference#api-for-payload-modules'>"API for Payload Modules"</a>), this is usually done in its init function. From
+this moment, KEDR begins watching for the specified target module
+to load (see also <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_getting_started#getting-started'>"Getting Started"</a>).
+
 </li>
 </ol>
 
@@ -538,8 +538,8 @@ You can also "clear" the target name specification by writing "none" to the file
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that if the name of the target module contains dash characters (<code>'-'</code>), KEDR will replace them with underscores in the value of its "target_name" parameter. This is similar to what <b><code>insmod</code></b> and <b><code>modprobe</code></b> do.<br>
-<br>
+Note that if the name of the target module contains dash characters (<code>'-'</code>), KEDR will replace them with underscores in the value of its "target_name" parameter. This is similar to what <b><code>insmod</code></b> and <b><code>modprobe</code></b> do.
+
 </blockquote>
 
 ## Call Monitoring (Call Tracing)
@@ -555,8 +555,8 @@ utility does for user-space applications.
 
 <blockquote><font><b><u>Note</u></b></font>
 
-For some functions, <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler'>pre handlers</a> are used instead of the post handlers. This helps produce a correct trace in case of multithreaded execution (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#tracehappensbefore-parameter-for-call-monitoring'>"trace.happensBefore Parameter for Call Monitoring"</a>).<br>
-<br>
+For some functions, <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#post-handler'>pre handlers</a> are used instead of the post handlers. This helps produce a correct trace in case of multithreaded execution (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#tracehappensbefore-parameter-for-call-monitoring'>"trace.happensBefore Parameter for Call Monitoring"</a>).
+
 </blockquote>
 
 
@@ -652,12 +652,12 @@ The <i>fault simulation scenarios</i> (i.e. the instructions that define the cal
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that only the target module is affected during fault simulation, the other parts of the kernel are not.<br>
-<br>
-<br>
-<br>
-It is possible to restrict fault simulation even more, to handling of only those requests to the target module that are made by a particular user-space process (it can be a process created by a test application, for example).<br>
-<br>
+Note that only the target module is affected during fault simulation, the other parts of the kernel are not.
+
+
+
+It is possible to restrict fault simulation even more, to handling of only those requests to the target module that are made by a particular user-space process (it can be a process created by a test application, for example).
+
 </blockquote>
 
 
@@ -727,8 +727,8 @@ KEDR provides special kernel modules that implement indicators for different use
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Each fault simulation point uses its own instance of an indicator. That is, changing parameters of the indicator (and hence of the fault simulation scenario) for a target function does not affect other target functions.<br>
-<br>
+Each fault simulation point uses its own instance of an indicator. That is, changing parameters of the indicator (and hence of the fault simulation scenario) for a target function does not affect other target functions.
+
 </blockquote>
 
 
@@ -744,13 +744,13 @@ The expression may contain the following.
 
 
 <ul><li>
-Signed or unsigned decimal integer numbers<br>
+Signed or unsigned decimal integer numbers
 </li>
 <li>
-Unsigned hexadecimal integer numbers with the format <code>"0x[0-9a-f]+"</code> (similar to "0x%x" format for printf() function)<br>
+Unsigned hexadecimal integer numbers with the format <code>"0x[0-9a-f]+"</code> (similar to "0x%x" format for printf() function)
 </li>
-<li>Any mathematical operation from the list:<br>
-<br>
+<li>Any mathematical operation from the list:
+
 <ul><li><code>"!"</code> - logical not</li>
 <li><code>"~"</code> - binary not</li>
 <li><code>"+"</code> - unary plus</li>
@@ -775,8 +775,8 @@ Unsigned hexadecimal integer numbers with the format <code>"0x[0-9a-f]+"</code> 
 <li><code>"a||b"</code> - logical or</li>
 <li><code>"c ? a : b"</code> - conditional operator</li>
 </ul></li>
-<li>Variables:<br>
-<br>
+<li>Variables:
+
 <ul><li><b>in_init</b>
 
 evaluates to nonzero if the target module is currently executing its init function, evaluates to 0 otherwise</li>
@@ -879,8 +879,8 @@ The file named `pid` corresponds to the set of processes affected by the fault s
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that when a nonzero pid is specified, the calls to the target function will not increment <code>times</code> variable if they are made in the context of a process that is neither the process with that pid nor its descendant.<br>
-<br>
+Note that when a nonzero pid is specified, the calls to the target function will not increment <code>times</code> variable if they are made in the context of a process that is neither the process with that pid nor its descendant.
+
 </blockquote>
 
 
@@ -912,8 +912,8 @@ This will set the scenario for `__kmalloc` function to <i>"simulate failure of e
 
 <blockquote><font><b><u>Note</u></b></font>
 
-In this example, the name of the fault simulation point (<code>kmalloc</code>) differs from the name of the target function (<code>__kmalloc</code>). The reasons for this difference will be explained below.<br>
-<br>
+In this example, the name of the fault simulation point (<code>kmalloc</code>) differs from the name of the target function (<code>__kmalloc</code>). The reasons for this difference will be explained below.
+
 </blockquote>
 
 
@@ -951,8 +951,8 @@ List of all functions available for fault simulation by standard set of fault si
 
 <blockquote><font><b><u>Note</u></b></font>
 
-When the user loads KEDR with the standard fault simulation profile (<code>fsim.conf</code>), the kernel modules for the standard indicators are also loaded automatically. If it is needed to use a custom indicator, the relevant modules should be loaded manually.<br>
-<br>
+When the user loads KEDR with the standard fault simulation profile (<code>fsim.conf</code>), the kernel modules for the standard indicators are also loaded automatically. If it is needed to use a custom indicator, the relevant modules should be loaded manually.
+
 </blockquote>
 
 
@@ -980,21 +980,21 @@ cmake -DKEDR_LEAK_CHECK=OFF <other_options> <path_to_kedr_sources>
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Starting from KEDR 0.3, LeakCheck can be used simultaneously with other kinds of payload modules provided by KEDR. In particular, you can use LeakCheck and fault simulation for memory-related functions at the same time.<br>
-<br>
+Starting from KEDR 0.3, LeakCheck can be used simultaneously with other kinds of payload modules provided by KEDR. In particular, you can use LeakCheck and fault simulation for memory-related functions at the same time.
+
 </blockquote>
 
 LeakCheck is now organized as follows.
 
 <ul><li>
 
-The LeakCheck core (<code>kedr_leak_check.ko</code> module) analyzes the information about allocations and deallocations and provides API for other components.<br>
-<br>
+The LeakCheck core (<code>kedr_leak_check.ko</code> module) analyzes the information about allocations and deallocations and provides API for other components.
+
 </li>
 <li>
 
-One or more components obtain such information and pass it to the LeakCheck core via the API. Some of these components may be payload modules for KEDR, they may collect information about the calls to allocation/deallocation routines. Some may be the kernel-mode components of other kinds, e.g., the tools to track the callback operations of the target module, etc. Even the target module itself can use LeakCheck API to inform the analyzer about some allocation/deallocation events which could be otherwise more difficult to detect (some kind of annotations could be used here).<br>
-<br>
+One or more components obtain such information and pass it to the LeakCheck core via the API. Some of these components may be payload modules for KEDR, they may collect information about the calls to allocation/deallocation routines. Some may be the kernel-mode components of other kinds, e.g., the tools to track the callback operations of the target module, etc. Even the target module itself can use LeakCheck API to inform the analyzer about some allocation/deallocation events which could be otherwise more difficult to detect (some kind of annotations could be used here).
+
 </li>
 </ul>
 ### Typical Usage
@@ -1036,38 +1036,38 @@ There should be the following files in `kedr_leak_check/<target_name>` directory
 
 <ul><li>
 
-<code>info</code>:<br>
-<br>
-<br>
+<code>info</code>:
+
+
 <ul><li>
-information about the target module (its name, addresses of the "init" and "core" memory areas);<br>
+information about the target module (its name, addresses of the "init" and "core" memory areas);
 </li>
 <li>
-total number of memory allocations performed by the module;<br>
+total number of memory allocations performed by the module;
 </li>
 <li>
-number of possible memory leaks (allocations without matching frees);<br>
+number of possible memory leaks (allocations without matching frees);
 </li>
 <li>
-number of free-like calls without matching allocation calls;<br>
+number of free-like calls without matching allocation calls;
 </li>
 </ul></li>
 <li>
 
-<code>possible_leaks</code>:<br>
-<br>
-<br>
+<code>possible_leaks</code>:
+
+
 <ul><li>
-information about each detected memory leak: address and size of the memory block and a portion of the call stack of allocation (the allocations with the same call stack are grouped together, only the most recent one is shown);<br>
+information about each detected memory leak: address and size of the memory block and a portion of the call stack of allocation (the allocations with the same call stack are grouped together, only the most recent one is shown);
 </li>
 </ul></li>
 <li>
 
-<code>unallocated_frees</code>:<br>
-<br>
-<br>
+<code>unallocated_frees</code>:
+
+
 <ul><li>
-information about each free-like call without  matching allocation call: address of the memory block and a portion of the call stack of that deallocation call (the deallocations with the same call stack are grouped together)<br>
+information about each free-like call without  matching allocation call: address of the memory block and a portion of the call stack of that deallocation call (the deallocations with the same call stack are grouped together)
 </li>
 </ul></li>
 </ul>
@@ -1213,29 +1213,29 @@ Default value: 8.
 
 <ol><li>
 
-Assuming the <code>include</code> directory of KEDR is in the search path for header files, the kernel module using the LeakCheck API should use the following <code>#include</code> directive:<br>
-<br>
-<br>
-<pre><code>#include &lt;kedr/leak_check/leak_check.h&gt;<br>
+Assuming the <code>include</code> directory of KEDR is in the search path for header files, the kernel module using the LeakCheck API should use the following <code>#include</code> directive:
+
+
+<pre><code>#include &lt;kedr/leak_check/leak_check.h&gt;
 </code></pre>
 </li>
 <li>
 
-As the module uses functions exported by another module (LeakCheck core), it also needs the <code>.symvers</code> file of the latter, namely<br>
-<br>
-<br>
-<pre><code>&lt;KEDR install prefix&gt;/lib/modules/`uname -r`/symvers/kedr_leak_check.symvers<br>
+As the module uses functions exported by another module (LeakCheck core), it also needs the <code>.symvers</code> file of the latter, namely
+
+
+<pre><code>&lt;KEDR install prefix&gt;/lib/modules/`uname -r`/symvers/kedr_leak_check.symvers
 </code></pre>
 </li>
 <li>
 
-In the functions below, <code>caller_address</code> is the return address of the call to the corresponding allocation or deallocation function. That is the address of the machine instruction immediately following the call (x86-specific). The pre- and post-handlers in the payload modules for KEDR have caller_address variable for this purpose, so you can just use it there. If LeakCheck API is used in some other component rather than a KEDR payload module, it is the job of that component to properly determine the value to be passed as caller_address (see also "Annotations" example).<br>
-<br>
+In the functions below, <code>caller_address</code> is the return address of the call to the corresponding allocation or deallocation function. That is the address of the machine instruction immediately following the call (x86-specific). The pre- and post-handlers in the payload modules for KEDR have caller_address variable for this purpose, so you can just use it there. If LeakCheck API is used in some other component rather than a KEDR payload module, it is the job of that component to properly determine the value to be passed as caller_address (see also "Annotations" example).
+
 </li>
 <li>
 
-Currently, LeakCheck can analyze only one kernel module at a time. So, all the loaded components that use LeakCheck API should give LeakCheck the information only about that particular module.<br>
-<br>
+Currently, LeakCheck can analyze only one kernel module at a time. So, all the loaded components that use LeakCheck API should give LeakCheck the information only about that particular module.
+
 </li>
 </ol>
 #### kedr\_lc\_handle\_alloc()
@@ -1355,12 +1355,12 @@ This section describes some techniques that can be useful when analyzing the cal
 
 <blockquote><font><b><u>Note</u></b></font>
 
-It is recommended that the kernel of your system should be built with <code>CONFIG_FRAME_POINTER</code> or <code>CONFIG_STACK_UNWIND</code> parameters set to "y". This is not the case on some systems by default. If neither of these parameters are not defined, reliable stack trace information could probably be unavailable. KEDR will still work in this case but, for example, its reports concerning memory leaks may be less detailed.<br>
-<br>
-<br>
-<br>
-It is desirable to have the target module with debug information enabled. Note that it is only necessary if you would like to match the trace records to the appropriate fragments of the source code of the target module. KEDR itself <b>does not</b> require the modules under analysis to have debug information.<br>
-<br>
+It is recommended that the kernel of your system should be built with <code>CONFIG_FRAME_POINTER</code> or <code>CONFIG_STACK_UNWIND</code> parameters set to "y". This is not the case on some systems by default. If neither of these parameters are not defined, reliable stack trace information could probably be unavailable. KEDR will still work in this case but, for example, its reports concerning memory leaks may be less detailed.
+
+
+
+It is desirable to have the target module with debug information enabled. Note that it is only necessary if you would like to match the trace records to the appropriate fragments of the source code of the target module. KEDR itself <b>does not</b> require the modules under analysis to have debug information.
+
 </blockquote>
 
 ### General
@@ -1615,8 +1615,8 @@ GDB points to the line following the call to `__kmalloc` (`kzalloc` is an inline
 
 <blockquote><font><b><u>Note</u></b></font>
 
-On x86 and x86-64, the length of the <code>call</code> instruction corresponding to that call to <code>__kmalloc</code> is 5 bytes, so we have subtracted 5 from the offset above.<br>
-<br>
+On x86 and x86-64, the length of the <code>call</code> instruction corresponding to that call to <code>__kmalloc</code> is 5 bytes, so we have subtracted 5 from the offset above.
+
 </blockquote>
 
 
@@ -1686,12 +1686,12 @@ So we can see from the above listing that the trace records corresponds to the c
 
 <blockquote><font><b><u>Note</u></b></font>
 
-The technique described below is quite easy to use. Still, to understand it better, it is recommended that you familiarize yourself first with the instructions on how to create custom payload modules using template-based code generation and fault simulation infrastructure (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#customizing-and-extending-kedr'>"Customizing and Extending KEDR"</a>).<br>
-<br>
-<br>
-<br>
-Note that we are not actually going to do fault simulation here, we will just reuse the infrastructure for a different purpose.<br>
-<br>
+The technique described below is quite easy to use. Still, to understand it better, it is recommended that you familiarize yourself first with the instructions on how to create custom payload modules using template-based code generation and fault simulation infrastructure (see <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_extend#customizing-and-extending-kedr'>"Customizing and Extending KEDR"</a>).
+
+
+
+Note that we are not actually going to do fault simulation here, we will just reuse the infrastructure for a different purpose.
+
 </blockquote>
 
 
@@ -1748,45 +1748,45 @@ Then, to make things easier, we replace `payload.data` with the corresponding fi
 
 <ul><li>
 
-Set <code>module.name</code> and <code>module.author</code> appropriately.<br>
-<br>
+Set <code>module.name</code> and <code>module.author</code> appropriately.
+
 </li>
 <li>
 
-Add relevant #include directives to the header part:<br>
-<br>
-<br>
-<pre><code>#include &lt;linux/kernel.h&gt;   /* dump_stack() */<br>
-#include &lt;linux/sched.h&gt;    /* current, etc. */<br>
+Add relevant #include directives to the header part:
+
+
+<pre><code>#include &lt;linux/kernel.h&gt;   /* dump_stack() */
+#include &lt;linux/sched.h&gt;    /* current, etc. */
 </code></pre>
 </li>
 <li>
 
-Turn off point reuse by commenting out <code>fpoint.reuse_point = ...</code> lines in <b>each</b> group. We would like to control the calls to <code>__kmalloc</code> separately from the calls to other memory management functions. For those, we only need a usual trace.<br>
-<br>
+Turn off point reuse by commenting out <code>fpoint.reuse_point = ...</code> lines in <b>each</b> group. We would like to control the calls to <code>__kmalloc</code> separately from the calls to other memory management functions. For those, we only need a usual trace.
+
 </li>
 <li>
 
-The most important part is to specify what exactly to do if a call to <code>__kmalloc</code> matches the chosen scenario. We replace the default definition of <code>fpoint.fault_code</code> for the group for <code>__kmalloc</code> function with the following (for simplicity, we do not care about the concurrency issues here):<br>
-<br>
-<br>
-<pre><code>    fpoint.fault_code =&gt;&gt;<br>
-        static int callNo = 0;<br>
-        <br>
-        /* just output a message and the call stack and go on normally */<br>
-        ++callNo;<br>
-        printk(KERN_INFO "[__kmalloc()] Matched call, PID=%d, call #%d\n",<br>
-            (int)(current-&gt;pid),<br>
-            callNo<br>
-        );<br>
-        dump_stack();<br>
-        ret_val = __kmalloc(size, flags);<br>
-    &lt;&lt;<br>
+The most important part is to specify what exactly to do if a call to <code>__kmalloc</code> matches the chosen scenario. We replace the default definition of <code>fpoint.fault_code</code> for the group for <code>__kmalloc</code> function with the following (for simplicity, we do not care about the concurrency issues here):
+
+
+<pre><code>    fpoint.fault_code =&gt;&gt;
+        static int callNo = 0;
+        
+        /* just output a message and the call stack and go on normally */
+        ++callNo;
+        printk(KERN_INFO "[__kmalloc()] Matched call, PID=%d, call #%d\n",
+            (int)(current-&gt;pid),
+            callNo
+        );
+        dump_stack();
+        ret_val = __kmalloc(size, flags);
+    &lt;&lt;
 </code></pre>
 
 
-That is, if the indicator function returns non-zero for a given call to <code>__kmalloc</code>, we output the call number and PID of the corresponding process and call <code>dump_stack()</code> to output the call stack to the system log. Note that we call <code>__kmalloc</code> at the end as we do not intend to simulate its failure rather than to allow the execution continue normally.<br>
-<br>
+That is, if the indicator function returns non-zero for a given call to <code>__kmalloc</code>, we output the call number and PID of the corresponding process and call <code>dump_stack()</code> to output the call stack to the system log. Note that we call <code>__kmalloc</code> at the end as we do not intend to simulate its failure rather than to allow the execution continue normally.
+
 </li>
 </ul>
 
@@ -1853,6 +1853,6 @@ If there are still too many calls to the target functions made from in the conte
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that as far as detection of memory leaks is concerned, <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#detecting-memory-leaks'>the special plugin</a> provided by KEDR for this purpose automatically obtains call stack information for spurious memory allocations and deallocations. So it is not actually necessary to apply the technique described above when analyzing memory leaks. This example is here to demonstrate that "point and indicator" can be reused to obtain the desired information as well.<br>
-<br>
+Note that as far as detection of memory leaks is concerned, <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#detecting-memory-leaks'>the special plugin</a> provided by KEDR for this purpose automatically obtains call stack information for spurious memory allocations and deallocations. So it is not actually necessary to apply the technique described above when analyzing memory leaks. This example is here to demonstrate that "point and indicator" can be reused to obtain the desired information as well.
+
 </blockquote>

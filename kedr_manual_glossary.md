@@ -4,8 +4,8 @@
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that the terms <i>driver</i> and <i>kernel module</i> have differences in meaning in some cases. However, unless specifically stated, they are used interchangeably in this manual as the synonyms for <i>loadable kernel module</i>. The meaning is as it is defined <a href='http://en.wikipedia.org/wiki/Loadable_kernel_module'>in Wikipedia</a>.<br>
-<br>
+Note that the terms <i>driver</i> and <i>kernel module</i> have differences in meaning in some cases. However, unless specifically stated, they are used interchangeably in this manual as the synonyms for <i>loadable kernel module</i>. The meaning is as it is defined <a href='http://en.wikipedia.org/wiki/Loadable_kernel_module'>in Wikipedia</a>.
+
 </blockquote>
 
 ## KEDR
@@ -94,12 +94,12 @@ Another possible goal of a pre handler could be to change the data passes to the
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Care should be taken if a pre handler provided by a payload module changes some arguments of the target function as described above and some other payload modules provide pre handlers for the same function. KEDR itself does not forbid such usage. It is unspecified in which order the pre handlers for a function are invoked. So it is undefined whether one pre handler will see the initial parameters or the ones changed by a pre handler from another payload module.<br>
-<br>
-<br>
-<br>
-In the future, pre handlers and post handlers registered by different payload modules may be ordered in some way.<br>
-<br>
+Care should be taken if a pre handler provided by a payload module changes some arguments of the target function as described above and some other payload modules provide pre handlers for the same function. KEDR itself does not forbid such usage. It is unspecified in which order the pre handlers for a function are invoked. So it is undefined whether one pre handler will see the initial parameters or the ones changed by a pre handler from another payload module.
+
+
+
+In the future, pre handlers and post handlers registered by different payload modules may be ordered in some way.
+
 </blockquote>
 
 
