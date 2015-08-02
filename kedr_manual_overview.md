@@ -56,8 +56,8 @@ special tracked pool instead of the default one and so on.
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that KEDR is not generally a tool to analyze the interaction between a low-level device driver and the hardware the driver services.<br>
-<br>
+Note that KEDR is not generally a tool to analyze the interaction between a low-level device driver and the hardware the driver services.
+
 </blockquote>
 
 ## Types of Analysis KEDR Supports
@@ -69,35 +69,34 @@ Currently, KEDR provides tools for the following kinds of analysis:
 <ul><li>
 
 <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#detecting-memory-leaks'>Checking for memory leaks</a>
-The appropriate components of KEDR keep track of various memory allocation and<br>
-deallocation operations made by the target module. After the target module<br>
-has unloaded, KEDR generates a report listing the memory blocks that have<br>
-been allocated but not freed by that module along with a call stack for each of the<br>
-corresponding memory allocation calls.<br>
-<br>
+The appropriate components of KEDR keep track of various memory allocation and
+deallocation operations made by the target module. After the target module
+has unloaded, KEDR generates a report listing the memory blocks that have
+been allocated but not freed by that module along with a call stack for each of the
+corresponding memory allocation calls.
 </li>
 <li>
 
 <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#fault-simulation'>Fault simulation</a>
-KEDR forces some of the calls made by the target module fail. In fact,<br>
-KEDR simulates the failure without actually calling the respective<br>
-<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function'>target function</a>. The scenarios<br>
-(the calls to which functions must fail in what conditions) can be<br>
-controlled and customized by the user.<br>
-<br>
+KEDR forces some of the calls made by the target module fail. In fact,
+KEDR simulates the failure without actually calling the respective
+<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function'>target function</a>. The scenarios
+(the calls to which functions must fail in what conditions) can be
+controlled and customized by the user.
+
 </li>
 <li>
 
 <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_using_kedr#call-monitoring-call-tracing'>Call monitoring (call tracing)</a>
-During the operation of the module under analysis, the information is<br>
-collected about the calls to <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function'>target functions</a>: arguments, return values, etc. This information can be<br>
-saved to a file (<i>trace</i>) for future analysis in the user space.<br>
-<br>
-<br>
-<br>
+During the operation of the module under analysis, the information is
+collected about the calls to <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#target-function'>target functions</a>: arguments, return values, etc. This information can be
+saved to a file (<i>trace</i>) for future analysis in the user space.
+
+
+
 This is similar to what <a href='http://sourceforge.net/projects/strace/'>strace</a>
-utility does for user-space applications.<br>
-<br>
+utility does for user-space applications.
+
 </li>
 </ul>
 
@@ -120,12 +119,12 @@ For the present time, only x86 and x86-64 architectures are supported.
 
 <blockquote><font><b><u>Note</u></b></font>
 
-Note that, in its <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_overview#common-use-case'>common use case</a>,<br>
-KEDR does not rely on <i>kernel probes</i> (KProbes) to do<br>
-its work. It just employs instruction decoding facilities used to<br>
-implement KProbes. So it can operate even on the systems where support for<br>
-kernel probes is disabled in the kernel.<br>
-<br>
+Note that, in its <a href='https://github.com/euspectre/kedr/wiki/kedr_manual_overview#common-use-case'>common use case</a>,
+KEDR does not rely on <i>kernel probes</i> (KProbes) to do
+its work. It just employs instruction decoding facilities used to
+implement KProbes. So it can operate even on the systems where support for
+kernel probes is disabled in the kernel.
+
 </blockquote>
 
 ## Common Use Case
@@ -141,67 +140,67 @@ application.
 
 <ol><li>
 
-At the beginning, the target module is not loaded.<br>
-<br>
+At the beginning, the target module is not loaded.
+
 </li>
 <li>
 
-The user loads the core components of KEDR system along with the appropriate plugins<br>
-(<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#payload-module'>payload modules</a>) and specifies the<br>
-name of the target module. KEDR begins watching for the target module to load.<br>
-<br>
+The user loads the core components of KEDR system along with the appropriate plugins
+(<a href='https://github.com/euspectre/kedr/wiki/kedr_manual_glossary#payload-module'>payload modules</a>) and specifies the
+name of the target module. KEDR begins watching for the target module to load.
+
 </li>
 <li>
 
-The user loads the target module or plugs in a device that as the system<br>
-knows, should be handled by the target module. Or (s)he does something else<br>
-that results in loading of the target module.<br>
-<br>
-<br>
-<br>
-When the target module is loaded but before it begins to perform its<br>
-initialization, KEDR detects that and hooks into the target module<br>
-(instruments it) for the payload modules to be able to work.<br>
-<br>
+The user loads the target module or plugs in a device that as the system
+knows, should be handled by the target module. Or (s)he does something else
+that results in loading of the target module.
+
+
+
+When the target module is loaded but before it begins to perform its
+initialization, KEDR detects that and hooks into the target module
+(instruments it) for the payload modules to be able to work.
+
 </li>
 <li>
 
-The user performs actions on the target module: operates on the<br>
-corresponding device or a partition with a given file system, etc. At the<br>
-same time, the payload modules collect the information about the<br>
-operation of the module, perform fault simulation, etc.<br>
-<br>
-<br>
-<br>
-The tests checking various operations with the kernel module can also be run at<br>
-this step. The goal is to make the module execute all the paths in its<br>
-code that the user wants to check.<br>
-<br>
+The user performs actions on the target module: operates on the
+corresponding device or a partition with a given file system, etc. At the
+same time, the payload modules collect the information about the
+operation of the module, perform fault simulation, etc.
+
+
+
+The tests checking various operations with the kernel module can also be run at
+this step. The goal is to make the module execute all the paths in its
+code that the user wants to check.
+
 </li>
 <li>
 
-The user unloads the target module.<br>
-<br>
+The user unloads the target module.
+
 </li>
 <li>
 
-The user analyzes the results output by the payload modules and decides whether<br>
-the target module behaved as it was required.<br>
-<br>
+The user analyzes the results output by the payload modules and decides whether
+the target module behaved as it was required.
+
 </li>
 <li>
 
-If it is necessary to analyze the target module once more (may be, perform<br>
-a different type of checks, etc.), the process can be repeated. When the<br>
-components of KEDR are no longer needed, they can be unloaded.<br>
-<br>
+If it is necessary to analyze the target module once more (may be, perform
+a different type of checks, etc.), the process can be repeated. When the
+components of KEDR are no longer needed, they can be unloaded.
+
 </li>
 </ol>
 <blockquote><font><b><u>Note</u></b></font>
 
-Currently, KEDR framework provides no means to analyze an already loaded,<br>
-initialized and running target module.<br>
-<br>
+Currently, KEDR framework provides no means to analyze an already loaded,
+initialized and running target module.
+
 </blockquote>
 
 ## Key Technologies KEDR Relies Upon
@@ -213,27 +212,27 @@ heavily used in the kernel itself, for example:
 
 <ul><li>
 
-<i>notification system</i>;<br>
-<br>
+<i>notification system</i>;
+
 </li>
 <li>
 
-<i>instruction decoding facilities</i> used in the kernel<br>
-to implement KProbes;<br>
-<br>
+<i>instruction decoding facilities</i> used in the kernel
+to implement KProbes;
+
 </li>
 <li>
 
-<i>tracing support</i> (namely, the implementation of a<br>
-special <i>ring buffer</i> - the basis of various data<br>
-collection systems used in the kernel;<br>
-<br>
+<i>tracing support</i> (namely, the implementation of a
+special <i>ring buffer</i> - the basis of various data
+collection systems used in the kernel;
+
 </li>
 <li>
 
-<i>debugfs</i> file system as the mechanism for data exchange between<br>
-the kernel space and the user space.<br>
-<br>
+<i>debugfs</i> file system as the mechanism for data exchange between
+the kernel space and the user space.
+
 </li>
 </ul>
 ## Limitations
@@ -245,41 +244,41 @@ some limitations on what it can do.
 
 <ul><li>
 
-KEDR operates on the binary interface used by a target module (ABI rather<br>
-than API) like many other runtime analysis systems. This not bad per se<br>
-but one of the consequences of this is that KEDR cannot detect, for example,<br>
-a call to <code>kmalloc()</code> because it is usually a macro or an<br>
-inline function rather than an ordinary function. Sometimes this can be<br>
-inconvenient. KEDR, however, <b>can</b> detect the calls to<br>
-<code>__kmalloc()</code>, <code>kmem_cache_alloc()</code> and other<br>
-functions to which <code>kmalloc()</code> eventually expands.<br>
-<br>
+KEDR operates on the binary interface used by a target module (ABI rather
+than API) like many other runtime analysis systems. This not bad per se
+but one of the consequences of this is that KEDR cannot detect, for example,
+a call to <code>kmalloc()</code> because it is usually a macro or an
+inline function rather than an ordinary function. Sometimes this can be
+inconvenient. KEDR, however, <b>can</b> detect the calls to
+<code>__kmalloc()</code>, <code>kmem_cache_alloc()</code> and other
+functions to which <code>kmalloc()</code> eventually expands.
+
 </li>
 <li>
 
-KEDR can only detect the calls directly made from the target kernel module. This<br>
-is because it is only the target module that is instrumented by KEDR, the<br>
-rest of the kernel is not affected.<br>
-<br>
-<br>
-<br>
-Suppose the target module calls function <code>create_foo()</code> exported<br>
-by some other module or by the kernel proper. Let that function allocate memory for<br>
-some structure with <code>kmalloc()</code>, initialize the structure and<br>
-return a pointer to it. In this case, KEDR is unaware that a memory<br>
-allocation has taken place. You need to tell KEDR explicitly to intercept<br>
-the calls to <code>create_foo()</code> too to be able to track this.<br>
-<br>
+KEDR can only detect the calls directly made from the target kernel module. This
+is because it is only the target module that is instrumented by KEDR, the
+rest of the kernel is not affected.
+
+
+
+Suppose the target module calls function <code>create_foo()</code> exported
+by some other module or by the kernel proper. Let that function allocate memory for
+some structure with <code>kmalloc()</code>, initialize the structure and
+return a pointer to it. In this case, KEDR is unaware that a memory
+allocation has taken place. You need to tell KEDR explicitly to intercept
+the calls to <code>create_foo()</code> too to be able to track this.
+
 </li>
 <li>
 
-Currently, KEDR allows to analyze only one kernel module at a time.<br>
-<br>
+Currently, KEDR allows to analyze only one kernel module at a time.
+
 </li>
 <li>
 
-The tools built using KEDR framework can operate only on the calls made by the target module. Although it is enough in many cases, sometimes it is not. For example, a detector of data race conditions would require information not only about the calls to locking functions or the like but also about memory read and write operations which KEDR cannot track.<br>
-<br>
+The tools built using KEDR framework can operate only on the calls made by the target module. Although it is enough in many cases, sometimes it is not. For example, a detector of data race conditions would require information not only about the calls to locking functions or the like but also about memory read and write operations which KEDR cannot track.
+
 </li>
 </ul>
 ## Reporting Bugs and Asking Questions
