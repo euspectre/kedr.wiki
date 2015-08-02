@@ -172,7 +172,7 @@ Load e1000 again:
 
 RaceHound has now set a software breakpoint to the specified instruction in e1000. If it triggers, RaceHound will determine the memory address the instruction is about to access. The tools will then monitor the accesses to that memory address using a hardware breakpoint for a short time (5 jiffies by default). Then it will let the original instruction execute as usual.
 
-So, if some other thread will access that memory at that time, the hardware breakpoint will trigger and RaceHound will report a race to the system log.
+So, if some other thread accesses that memory at that time, the hardware breakpoint will trigger and RaceHound will report a race to the system log.
 
 Now do the same things as before to make e1000 work: run _speedof.me_ test in the browser, etc.
 Watch the messages output to the system log ('dmesg') during that process.
