@@ -143,20 +143,25 @@ Note "Race verifier data" at the end of the report above. `.text+0x1ef6` and `.t
 
 It is easier to point RaceHound to monitor the first instruction, the one that is specified exactly.
 
-It is `.text+0x1ef6` and it belongs to `e1000_xmit_frame` (the pseudo stack frames above are from the inlined functions, by the way). Using a disassembly of _e1000.ko_ (obtained with `'objdump -dr e1000'`, for example), you can find that `e1000_xmit_frame` starts at `.text+0x1650`.
+First, we need to convert `.text+0x1ef6` to the format RaceHound supports. Dealing with ELF sections in the kernel directly has its difficulties. The areas of the loaded code ("init" for the code used during initialization of the module, "core" for all other code) are easier to use. **lines2insns** tool provided by RaceHound project helps with such conversions among other things:
 
-So the instruction to be monitored is `e1000_xmit_frame+0x8a6`.
+```
+$ echo 'e1000:.text+0x1ef6' | lines2insns --section-to-area <path_to_e1000.ko> 
+e1000:core+0x1ef6
+```
+
+> If the address is from `.text` section, then usually it is enough to just replace `.text` with `core`. Using **lines2insns** is more reliable though.
 
 Now load RaceHound:
 
 ```
-# insmod /usr/local/lib/modules/$(uname -r)/misc/race_hound.ko target_name=e1000
+# insmod /usr/local/lib/modules/$(uname -r)/misc/racehound.ko
 ```
 
-Specify the instruction to monitor:
+Specify the instruction(s) to monitor:
 
 ```
-# echo 'e1000_xmit_frame+0x8a6' > /sys/kernel/debug/race_hound/breakpoints
+# echo 'e1000:core+0x1ef6' > /sys/kernel/debug/racehound/breakpoints
 ```
 
 Load e1000 again:
@@ -169,34 +174,26 @@ RaceHound has now set a software breakpoint to the specified instruction in e100
 
 So, if some other thread will access that memory at that time, the hardware breakpoint will trigger and RaceHound will report a race to the system log.
 
-Now do the same things as before to make e1000 work: run speedof.me test in the browser, etc.
+Now do the same things as before to make e1000 work: run _speedof.me_ test in the browser, etc.
 Watch the messages output to the system log ('dmesg') during that process.
 
 Messages similar to the following ones may appear (line breaks have been inserted for readability):
 
 ```
 [22031.185652] [rh] Detected a data race on the memory block at f0fa4180 
-between the instruction at f6df8ef6 
-  (e1000_xmit_frame+0x8a6/0xf20 [e1000], CPU=1, 
-  task_struct=e4552670, comm: "DNS Resolver #1") 
-and the instruction right before f6dfa59e 
-  (e1000_clean+0x13e/0x860 [e1000], CPU=0, 
-  task_struct=c08cc1a0, comm: "swapper/0").
+between the instruction at e1000:core+0x1ef6 (comm: "DNS Resolver #1") 
+and the instruction right before e1000_clean+0x13e/0x860 [e1000] (comm: "swapper/0").
 
 [22046.985031] [rh] Detected a data race on the memory block at f0fa4180 
-between the instruction at f6df8ef6 
-  (e1000_xmit_frame+0x8a6/0xf20 [e1000], CPU=1, 
-  task_struct=e4552670, comm: "DNS Resolver #1") 
-and the instruction right before c042775b 
-  (dql_completed+0xb/0x180, CPU=0, 
-  task_struct=c08cc1a0, comm: "swapper/0").
+between the instruction at e1000:core+0x1ef6 (comm: "DNS Resolver #1")
+and the instruction right before dql_completed+0xb/0x180 (comm: "swapper/0").
 ```
 
 As you can see, at least 2 races on the same data happened while RaceHound was monitoring e1000. Note that the second race (`e1000_xmit_frame` VS `dql_completed`) is actually between e1000 and the kernel proper rather than between 2 fragments of the code in e1000.
 
-From the disassembly of e1000, one may found that the instruction preceding `e1000_clean+0x13e` is `e1000_clean+0x138 (.text+0x3598)`.
+From the disassembly of e1000, one may find that the instruction preceding `e1000_clean+0x13e` is `e1000_clean+0x138 (.text+0x3598)`.
 
-You can now use **addr2line** from binutils, GDB or some other tool to find the corresponding source code:
+You can now use **addr2line** from binutils, **eu-addr2line** from elfutils, **GDB** or some other tool to find the corresponding source code:
 
 ```
 $ addr2line -e e1000.ko.debug -i -f -s -j .text 0x3598
@@ -252,9 +249,8 @@ Take a look at the code:
 
 Yes, the read of `dql->num_queued` there conflicts with incrementing it in `dql_queued()` shown above.
 
-At last, e1000 can be unloaded and after that - RaceHound.
+At last, RaceHound can be unloaded. It is not necessary to unload e1000 though.
 
 ```
-# modprobe -r e1000
 # rmmod race_hound
 ```
