@@ -33,8 +33,6 @@ The following information may also be useful:
   * [Problems Found](https://github.com/euspectre/kedr/wiki/Problems_Found) - some of the problems in kernel modules revealed by KEDR tools
   * [Known issues](https://github.com/euspectre/kedr/wiki/Known_Issues) in the framework
   * HowTos:
-    * [Using KEDR with Autotest](https://github.com/euspectre/kedr/wiki/HowTo_Autotest_Basics) - how to use KEDR in conjunction with [Autotest](http://autotest.github.com/)
-    * [KEDR and Chromium OS](https://github.com/euspectre/kedr/wiki/HowTo_Chromium_OS) - how to build KEDR for [Chromium OS](http://www.chromium.org/chromium-os)
     * [How to build KEDR for another kernel](https://github.com/euspectre/kedr/wiki/HowTo_Another_Kernel) on the same machine or for another machine with the same architecture
   * [Tips and Tricks](https://github.com/euspectre/kedr/wiki/Tips_and_Tricks)
   * Comparison with similar systems:
