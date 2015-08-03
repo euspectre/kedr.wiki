@@ -107,11 +107,7 @@ Other types of analysis can be implemented with the help of KEDR. See
 ## System Requirements
 
 
-KEDR system supports Linux kernel versions 2.6.32 or newer. Of all kernel
-facilities it relies upon, tracing facilities (implementation of ring
-buffer, etc.) currently have the highest requirements for the version of
-the kernel.
-
+KEDR system supports Linux kernel versions 3.2 or newer.
 
 
 For the present time, only x86 and x86-64 architectures are supported.

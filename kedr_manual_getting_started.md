@@ -41,7 +41,7 @@ To be able to build KEDR, you need the following:
 
 <li>
 
-Your Linux system should have kernel version 2.6.32 or newer. <b><code>uname -r</code></b> command should tell you what kernel version you are currently using. x86 and x86-64 architectures are currently supported.
+Your Linux system should have kernel version 3.2 or newer. <b><code>uname -r</code></b> command should tell you what kernel version you are currently using. x86 and x86-64 architectures are currently supported.
 
 </li>
 <li>
