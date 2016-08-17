@@ -66,7 +66,7 @@ Other tools and packages necessary to build kernel modules: on some systems it c
 </li>
 </ul>
 
-After all the prerequisites have been met, unpack the archive with the sources (`kedr-0.5.tar.bz2`) and create another directory, say, `kedr-build` where KEDR will be built.
+After all the prerequisites have been met, unpack the archive with the sources (`kedr-0.6.tar.gz`) and create another directory, say, `kedr-build` where KEDR will be built.
 
 
 <blockquote><b><u>Note</u></b>
@@ -79,7 +79,7 @@ Change current directory to `kedr-build` and configure the package using the fol
 
 
 ```
-cmake ../kedr-0.5/
+cmake ../kedr-0.6/
 ```
 
 
@@ -99,7 +99,7 @@ Example:
 
 
 ```
-cmake -DCMAKE_INSTALL_PREFIX=/opt/kedr/ ../kedr-0.5/
+cmake -DCMAKE_INSTALL_PREFIX=/opt/kedr/ ../kedr-0.6/
 ```
 
 
@@ -537,7 +537,7 @@ By default, the standard plugins that implement call monitoring for many widely 
 
 
 ```
-cmake -DKEDR_STANDARD_CALLM_PAYLOADS=on ../kedr-0.5/
+cmake -DKEDR_STANDARD_CALLM_PAYLOADS=on ../kedr-0.6/
 ```
 
 
