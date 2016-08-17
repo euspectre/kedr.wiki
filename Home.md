@@ -9,7 +9,7 @@ KEDR can be used in the development of kernel modules (as a component of QA syst
 
 ### Downloads
 
-Latest release: [KEDR 0.5](https://www.dropbox.com/s/1q8b4gjchq3mdz3/kedr-0.5.tar.bz2)
+Latest release: [KEDR 0.6](https://github.com/euspectre/kedr/archive/v0.6.tar.gz)
 
 You can also use the latest code [from the repository](https://github.com/euspectre/kedr). Bug fixes get there first, as well as support for newer kernel versions.
 
